@@ -1,5 +1,5 @@
 // Muda a versão a cada atualização do treino para o celular baixar a nova.
-const VERSION = "treino-alex-v7";
+const VERSION = "treino-alex-v8";
 const FILES = ["./", "index.html", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "fonts/unbounded-latin-700-normal.woff2", "fonts/unbounded-latin-800-normal.woff2", "fonts/jetbrains-mono-latin-500-normal.woff2", "fonts/jetbrains-mono-latin-700-normal.woff2"];
 
 self.addEventListener("install", (e) => {

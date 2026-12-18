@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Treino Alex</title>
-<link rel="manifest" href="manifest-v2.json">
-<meta name="theme-color" content="#2F37F0">
+<link rel="manifest" href="manifest-v3.json">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Treino Alex">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/v2/icon-192.png">
-<link rel="apple-touch-icon" href="icons/v2/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/v3/icon-192.png">
+<link rel="apple-touch-icon" href="icons/v3/apple-touch-icon.png">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 @font-face{font-family:"Unb";src:url(fonts/unbounded-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Unb";src:url(fonts/unbounded-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"JBM";src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"JBM";src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--bg:#2F37F0;--card:rgba(10,12,80,.34);--card2:#1B1C22;--line:rgba(255,255,255,.2);--ink:#F7F4EE;--mute:rgba(247,244,238,.74);--faint:rgba(247,244,238,.48);--pink:#FF4FB0;--lilac:#C9B8FF;--black:#0B0B0C;
---or:#FF6A1A;--cream:#F6F3EC;--lime:#D9F55A;--sky:#C9B8FF;--red:#FF3B30;--steel:#0B0B0C;--dark:#111113;
+:root{--bg:#000000;--card:#121212;--card2:#1B1B1B;--line:rgba(255,255,255,.16);--ink:#F5F0E6;--mute:rgba(245,240,230,.66);--faint:rgba(245,240,230,.42);--pink:#7F3AED;--lilac:#C6FF34;--black:#141414;
+--or:#FF6FD8;--cream:#F5F0E6;--lime:#C6FF34;--sky:#7F3AED;--red:#FF3B30;--steel:#0B0B0C;--dark:#111113;
 --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 --disp:"Unb",var(--sans);--mono:"JBM",ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace}
 html{background:var(--bg)}
@@ -32,16 +32,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-o
 
 /* header */
 .hd{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.av{width:52px;height:52px;border-radius:16px;background:var(--black);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:22px;color:var(--lime)}
+.av{width:52px;height:52px;border-radius:16px;background:var(--pink);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:22px;color:var(--lime)}
 .hi{flex:1;min-width:0}.hi small{display:block;color:var(--mute);font-size:12px}
 .hi b{font-family:var(--disp);font-size:26px;font-weight:800;letter-spacing:-.03em}
-.dt-pill{padding:7px 12px;border-radius:20px;background:var(--cream);color:#2F37F0}
+.dt-pill{padding:7px 12px;border-radius:20px;background:var(--cream);color:#000}
 
 /* chips */
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-width:50px;padding:9px 10px;border-radius:14px;background:transparent;border:1.5px solid var(--line);color:var(--ink);font-family:var(--mono);text-align:center;font-weight:700;font-size:13px;position:relative}
-.chip.on{background:var(--black);color:var(--lime);border-color:transparent}
+.chip.on{background:var(--lime);color:#000;border-color:transparent}
 .chip.ok::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--lime)}
 .chip.today:not(.on){border-color:var(--cream)}
 
@@ -223,6 +223,22 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-o
 .vol .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--mono);font-size:12px;font-weight:700}
 .vol .lg span{display:flex;align-items:center;gap:6px}.vol .lg span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
 .star{width:34px;height:34px;color:var(--cream)}
+
+/* paleta preto, violeta e lime */
+.t-pink{color:var(--lime)}.t-pink .sub{color:var(--cream);opacity:.85}.t-pink .ring .t{stroke:rgba(198,255,52,.22)}.t-pink .ring .f{stroke:var(--lime)}
+.t-pink .ic{background:var(--lime);color:#000}
+.t-dark{border:1px solid var(--line)}
+.tg.k-work{color:var(--lime)}
+.pyr i{color:var(--lime)}
+.bigr{color:var(--lime)}
+.cta,.sv{color:var(--lime)}.cta i{background:var(--lime);color:#000}.cta.ok{background:var(--lime);color:#000}.cta.ok i{background:#000;color:var(--lime)}
+.cell.test{color:var(--lime)}.cell.test small{color:rgba(198,255,52,.7)}
+.cell.k-C{background:rgba(255,111,216,.12)}.cell.k-A{background:rgba(127,58,237,.22)}
+.nav{background:rgba(22,22,22,.94)}
+.goal{border-color:var(--lime)}.goal b{color:var(--lime)}
+.heat .g i.on{background:var(--lime)}.heat .g i{background:rgba(127,58,237,.28)}
+.dt-pill{background:var(--lime)}
+.tg.k-ss{background:var(--cream);color:#000}
 </style>
 </head>
 <body>
@@ -571,7 +587,7 @@ function heat(){
   return '<div class="heat"><div style="display:flex;justify-content:space-between"><span class="lb">Dias treinados</span><span class="lb">'+n+' em '+W+' semanas</span></div><div class="g">'+h+'</div></div>';
 }
 function volBar(){
-  var G=[["Costas","#FF4FB0",/puxador|remada (cavalinho|baixa|unilateral)|pulldown/i],["Peito","#F6F3EC",/supino|voador/i],["Ombro","#C9B8FF",/elevação lateral|desenvolvimento|crucifixo inverso|face pull/i],["Braços","#FF6A1A",/rosca|tríceps/i],["Pernas","#0B0B0C",/agachamento livre com barra|hack|extensora|afundo|stiff|flexora|elevação de quadril|panturrilha/i]];
+  var G=[["Costas","#7F3AED",/puxador|remada (cavalinho|baixa|unilateral)|pulldown/i],["Peito","#F5F0E6",/supino|voador/i],["Ombro","#FF6FD8",/elevação lateral|desenvolvimento|crucifixo inverso|face pull/i],["Braços","#C6FF34",/rosca|tríceps/i],["Pernas","#4A4A4A",/agachamento livre com barra|hack|extensora|afundo|stiff|flexora|elevação de quadril|panturrilha/i]];
   var v=G.map(function(){return 0});
   PLAN.forEach(function(t){t.periods.forEach(function(p){p.blocks.forEach(function(b){if(!(b.kind==="work"||b.kind==="ss")||b.tag==="Cindy")return;b.items.forEach(function(it){var r=lv(it[1]),n=0,m=String(r).match(/^(\d+)×/);if(m)n=+m[1];else if(String(r).indexOf("·")>=0)n=r.split("·").length;for(var i=0;i<G.length;i++){if(G[i][2].test(it[0])){v[i]+=n;break}}})})})});
   var tot=v.reduce(function(a,b){return a+b},0)||1,top=0;v.forEach(function(x,i){if(x>v[top])top=i});
@@ -607,8 +623,8 @@ function corpo(){
    [[20,"20%"],[15,"15%"],[12,"12%"]].map(function(m){return '<div><div class="num" style="font-size:26px">'+f1(cl.mm/(1-m[0]/100))+'<small style="font-size:12px"> kg</small></div><div class="sub" style="opacity:.6">'+m[1]+(m[0]===12?" · referência":"")+"</div></div>"}).join("")+"</div></div>"+
   "</div>";
   if(L.length>1){var lb=L.map(function(e){return dBR(e.d).slice(0,5)});
-    h+='<div class="ch"><h4>Gordura (kg) · deve cair</h4>'+spark(L.map(function(e){return comp(e).gk}),lb,"#FF4FB0")+'</div>';
-    h+='<div class="ch"><h4>Massa magra (kg) · deve se manter</h4>'+spark(L.map(function(e){return comp(e).mm}),lb,"#D9F55A")+'</div>';}
+    h+='<div class="ch"><h4>Gordura (kg) · deve cair</h4>'+spark(L.map(function(e){return comp(e).gk}),lb,"#FF6FD8")+'</div>';
+    h+='<div class="ch"><h4>Massa magra (kg) · deve se manter</h4>'+spark(L.map(function(e){return comp(e).mm}),lb,"#C6FF34")+'</div>';}
   else h+='<p class="hint">O gráfico aparece a partir do segundo retorno.</p>';
   h+=evForm()+'<div class="sec"><h2 style="font-size:18px">Retornos</h2></div>';
   h+=L.slice().reverse().map(function(e){var c=comp(e),i=state.evo.indexOf(e);return '<div class="er"><b>'+dBR(e.d)+'</b><button class="x'+(evDel===i?" arm":"")+'" onclick="delEvo('+i+')">'+(evDel===i?"Apagar?":"Excluir")+'</button><small>Peso '+f2(e.p)+' kg · Gordura '+f1(e.g)+'% ('+f2(c.gk)+' kg) · Massa magra '+f2(c.mm)+' kg'+(e.o?' · '+esc(e.o):'')+'</small></div>'}).join("");

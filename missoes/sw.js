@@ -1,5 +1,5 @@
 // Muda a versão a cada atualização para o celular baixar a nova.
-const VERSION = "missoes-v2";
+const VERSION = "missoes-v3";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));

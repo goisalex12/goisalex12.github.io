@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .city{font-size:20px;font-weight:800;fill:#fff;stroke:#5b7188;stroke-width:4px;text-anchor:middle}
 .mk{cursor:pointer}
 .mk .lbl{display:none;font-size:12px;font-weight:800;fill:#fff;stroke:#27384b;stroke-width:3.5px;text-anchor:middle}
-.mk.sel .lbl,.zoomed .mk .lbl{display:block}
+
 .mk .pin{fill:#fff;stroke:#14181f;stroke-width:1.8}
 .mk .gl{fill:none;stroke:#14181f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mk.sel .pin{fill:var(--pink);stroke-width:2.6}
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs{display:flex;padding:3px;background:rgba(255,255,255,.95);border-radius:999px;box-shadow:0 2px 8px rgba(20,60,90,.3);flex:1;min-width:0;max-width:340px}
 .tab{border:0;background:none;padding:8px 0;flex:1;border-radius:999px;font-weight:700;font-size:12.5px;white-space:nowrap}
 .tab[aria-selected=true]{background:#111;color:#fff}
-.fab{position:fixed;right:12px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(20,60,90,.35);display:grid;place-items:center;transition:bottom .3s}
+.fab{color:#111;position:fixed;right:12px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(20,60,90,.35);display:grid;place-items:center;transition:bottom .3s}
 .fab.on{background:#2f7df6;color:#fff}
 #sheet{position:fixed;left:50%;transform:translateX(-50%);width:min(100%,560px);bottom:0;z-index:6;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -4px 24px rgba(10,40,70,.28);display:flex;flex-direction:column;overflow:hidden;transition:height .3s;padding-bottom:env(safe-area-inset-bottom)}
 #grab{border:0;background:none;padding:10px 0 8px;width:100%;flex:none;touch-action:none}
@@ -96,6 +96,54 @@ dialog textarea{min-height:70px;resize:vertical}
 #dMsg{min-height:18px;margin-top:6px;font-size:12.5px;color:#0f6b34;font-weight:700}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.chips.sc{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:3px;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+.chips.sc::-webkit-scrollbar{display:none}
+.chips.sc .chip{flex:none;white-space:nowrap}
+dialog{background:#fff;color:#12151b}
+body.dark{background:#06173f;--ink:#eaf2ff}
+body.dark .area{fill:#a9c8ff;stroke:#061a45}
+body.dark .city{fill:#fff;stroke:#061a45}
+body.dark .mk .lbl{stroke:#061a45}
+body.dark .mk .pin{stroke:#0b1d4a}
+body.dark .mk .gl{stroke:#0b1d4a}
+body.dark .mk.sel .gl{stroke:#1a0b2b}
+body.dark .mk.done .gl{stroke:#fff}
+body.dark .compass{background:#0a1d4d;box-shadow:0 0 0 2px #7fb0ff}
+body.dark .tabs{background:rgba(8,26,70,.96);box-shadow:0 2px 14px rgba(0,0,0,.55)}
+body.dark .tab{color:#bcd2ff}
+body.dark .tab[aria-selected=true]{background:var(--pink);color:#1a0b2b}
+body.dark .fab{background:#0b1d4a;color:#cfe0ff;box-shadow:0 2px 10px rgba(0,0,0,.55)}
+body.dark .fab.on{background:#2f7df6;color:#fff}
+body.dark #sheet{background:#0b1d4a;color:#eaf2ff;box-shadow:0 -4px 28px rgba(0,0,0,.6)}
+body.dark #grab i{background:#2c4a8f}
+body.dark .meta{color:#ff7ac0}
+body.dark .chip{background:#16346f;color:#dbe7ff}
+body.dark .chip.on{background:var(--pink);color:#1a0b2b}
+body.dark .chip.ok{background:#0f4a3a;color:#8ff0c0}
+body.dark .dist{color:#dbe7ff}
+body.dark .dist span{color:#8fa9dd!important}
+body.dark .addr{color:#9db6e6}
+body.dark .go{box-shadow:none}
+body.dark .ok{background:#e8f1ff;color:#0b1d4a}
+body.dark .ok.is{background:#2fbf63;color:#06210f}
+body.dark .ed{background:#16346f;color:#fff}
+body.dark #list{border-top-color:#1c3a7d}
+body.dark .row+.row{border-top-color:#132f6b}
+body.dark .row .pn{background:#0f2a66;border-color:#7fb0ff;color:#fff}
+body.dark .row .s{color:#8fa9dd}
+body.dark .row.sel{background:#16346f}
+body.dark .row.sel .pn{background:var(--pink);color:#1a0b2b;border-color:#fff}
+body.dark .row.done .pn{background:#33c46b;border-color:#0f6b34;color:#fff}
+body.dark .hd{color:#7f9bd6}
+body.dark .reset{color:#7f9bd6}
+body.dark #trip{background:linear-gradient(#0b2a66,#06173f)}
+body.dark .big,body.dark .day{background:#0b1d4a;color:#eaf2ff}
+body.dark .big .sub,body.dark .flag{color:#9db6e6}
+body.dark .mc{background:#16346f;color:#eaf2ff}
+body.dark dialog{background:#0b1d4a;color:#eaf2ff}
+body.dark dialog p,body.dark dialog label{color:#9db6e6}
+body.dark dialog input,body.dark dialog textarea{background:#10306f;border-color:#2a4f9e;color:#fff}
 </style>
 </head>
 <body>
@@ -115,7 +163,8 @@ dialog textarea{min-height:70px;resize:vertical}
 </div>
 
 <button class="fab" id="gpsB" aria-label="Usar minha localização"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></button>
-<button class="fab" id="recB" aria-label="Centralizar mapa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+<button class="fab" id="thB" aria-label="Trocar visual do mapa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+<button class="fab" id="recB" aria-label="Centralizar mapa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 
 <section id="sheet" aria-label="Missões">
   <button id="grab" aria-label="Abrir ou fechar a lista"><i></i></button>
@@ -159,33 +208,84 @@ const P={
  m25:{n:'Rua 25 de Março',a:'Rua 25 de Março, Centro, São Paulo, SP',ll:[-23.5440,-46.6324],ap:1},
  hpA:{n:'Hi Pokee · Rua Augusta',a:'Rua Augusta, 2052, Cerqueira César, São Paulo, SP',ll:[-23.5598,-46.6632],ap:1,gc:1500},
  hpP:{n:'Hi Pokee · Pinheiros',a:'Hi Pokee, Rua Cônego Eugênio Leite, Pinheiros, São Paulo, SP',ll:[-23.5660,-46.6815],ap:1},
+ stPed:{n:'Metrô Pedro II (Linha 3)',a:'Estação Pedro II, Metrô, São Paulo, SP',dest:'Rua 25 de Março, Centro, São Paulo, SP',ll:[-23.5484,-46.6283],ap:1},
+ stSb:{n:'Metrô São Bento (Linha 1)',a:'Estação São Bento, Metrô, São Paulo, SP',dest:'Rua 25 de Março, Centro, São Paulo, SP',ll:[-23.5441,-46.6338],ap:1},
+ stCon:{n:'Metrô Consolação (Linha 2) · Ravi da Augusta',a:'Estação Consolação, Metrô, São Paulo, SP',dest:'Rua Augusta, 2052, Cerqueira César, São Paulo, SP',ll:[-23.5580,-46.6605],ap:1},
+ stOsc:{n:'Metrô Oscar Freire (Linha 4) · Ravi de Pinheiros',a:'Estação Oscar Freire, Metrô, São Paulo, SP',dest:'Hi Pokee, Rua Cônego Eugênio Leite, Pinheiros, São Paulo, SP',ll:[-23.5615,-46.6689],ap:1},
+ jab:{n:'Terminal Rodoviário Jabaquara',a:'Terminal Rodoviário Jabaquara, São Paulo, SP',ll:[-23.6465,-46.6415],ap:1,gc:3000},
+ masp:{n:'Avenida Paulista · MASP',a:'MASP, Avenida Paulista, 1578, São Paulo, SP',ll:[-23.5614,-46.6559]},
+ ibi:{n:'Parque Ibirapuera',a:'Parque Ibirapuera, São Paulo, SP',ll:[-23.5874,-46.6576]},
+ merc:{n:'Mercadão Municipal',a:'Mercado Municipal de São Paulo, Rua da Cantareira, 306, São Paulo, SP',ll:[-23.5414,-46.6293],ap:1},
+ lib:{n:'Liberdade',a:'Praça da Liberdade, Liberdade, São Paulo, SP',ll:[-23.5586,-46.6355],ap:1},
+ beco:{n:'Beco do Batman',a:'Beco do Batman, Vila Madalena, São Paulo, SP',ll:[-23.5555,-46.6860],ap:1,gc:1500},
+ luz:{n:'Pinacoteca e Estação da Luz',a:'Pinacoteca de São Paulo, Praça da Luz, São Paulo, SP',ll:[-23.5343,-46.6337],ap:1},
  bnb:{n:'Airbnb',a:'Rua Ângelo Guerra, 17, Santos, SP, 11045-510',ll:[-23.9710,-46.3190],ap:1,gc:2500},
  prm:{n:'Praiamar Shopping',a:'Praiamar Shopping, Rua Alexandre Martins, 80, Aparecida, Santos, SP',ll:[-23.9790,-46.3105],ap:1,gc:1500},
+ mir:{n:'Miramar Shopping',a:'Miramar Shopping, Gonzaga, Santos, SP',ll:[-23.9665,-46.3370],ap:1,gc:2500},
+ bal:{n:'Shopping Parque Balneário',a:'Shopping Parque Balneário, Avenida Ana Costa, Gonzaga, Santos, SP',ll:[-23.9650,-46.3345],ap:1,gc:2500},
  aq:{n:'Aquário Municipal de Santos',a:'Aquário Municipal de Santos, Av. Bartolomeu de Gusmão, Ponta da Praia, Santos, SP',ll:[-23.9853,-46.3035],ap:1,gc:1500},
  vb:{n:'Memorial das Conquistas (Vila Belmiro)',a:'Memorial das Conquistas, Rua Princesa Isabel, 77, Vila Belmiro, Santos, SP',ll:[-23.9511,-46.3389]},
  gz:{n:'Praia do Gonzaguinha (São Vicente)',a:'Praia do Gonzaguinha, São Vicente, SP',ll:[-23.9705,-46.3830],ap:1},
  bab:{n:'Cantina Babbo Américo',a:'Cantina Babbo Américo, Av. Ana Costa, 404, Gonzaga, Santos, SP',ll:[-23.9660,-46.3350],ap:1,gc:1500},
+ lil:{n:'Cantina Liliana · italiana',a:'Cantina Liliana, Av. Washington Luís, 302, Gonzaga, Santos, SP',ll:[-23.9672,-46.3345],ap:1,gc:2000},
+ dona:{n:'Dona Angola · brasileira',a:'Dona Angola, Rua Jorge Tibiriçá, 26, Gonzaga, Santos, SP',ll:[-23.9665,-46.3340],ap:1,gc:2000},
+ kab:{n:'Al Kabir · libanês',a:'Al Kabir, Rua Jorge Tibiriçá, 28, Gonzaga, Santos, SP',ll:[-23.9666,-46.3341],ap:1,gc:2000},
+ van:{n:'Van Gogh · pizza',a:'Van Gogh Pizzaria, Av. Marechal Floriano Peixoto, 314, Santos, SP',ll:[-23.9688,-46.3440],ap:1,gc:2500},
+ jg:{n:'J. Garcia · frutos do mar',a:'J. Garcia Restaurante, Av. Almirante Saldanha da Gama, 77, Ponta da Praia, Santos, SP',ll:[-23.9835,-46.2985],ap:1,gc:2000},
+ chp:{n:'Ao Chopp do Gonzaga · churrasco',a:'Ao Chopp do Gonzaga, Av. Ana Costa, 512, Gonzaga, Santos, SP',ll:[-23.9658,-46.3352],ap:1,gc:2000},
+ oli:{n:'Olímpia · frutos do mar',a:'Restaurante Olímpia, Av. Presidente Wilson, 92, Santos, SP',ll:[-23.9677,-46.3455],ap:1,gc:2500},
+ itan:{n:'Sorveteria Itanhaém · Gonzaga',a:'Sorveteria Itanhaém, Galeria Campo Elíseos, Praça da Independência, Gonzaga, Santos, SP',ll:[-23.9700,-46.3330],ap:1,gc:2000},
+ fre:{n:'Freddo · Gonzaga',a:'Freddo, Rua Jorge Tibiriçá, 1, Gonzaga, Santos, SP',ll:[-23.9668,-46.3347],ap:1,gc:2000},
+ roy:{n:'Sorveteria Royal · José Menino',a:'Sorveteria Royal, Av. Senador Pinheiro Machado, 1030, José Menino, Santos, SP',ll:[-23.9690,-46.3480],ap:1,gc:2500},
+ ogg:{n:'Oggi Sorvetes · Boqueirão',a:'Oggi Sorvetes, Boqueirão, Santos, SP',ll:[-23.9735,-46.3270],ap:1,gc:2500},
  praia:{n:'Praia do Gonzaga',a:'Praia do Gonzaga, Santos, SP',ll:[-23.9705,-46.3335],ap:1},
- orla:{n:'Jardim da Orla (Embaré)',a:'Jardim da Orla, Embaré, Santos, SP',ll:[-23.9765,-46.3170],ap:1},
- mk1:{n:'Supermercado, R. Oswaldo Cochrane, 81',a:'Rua Oswaldo Cochrane, 81, Embaré, Santos, SP',ll:[-23.9740,-46.3163]},
+ orla:{n:'Jardim da Orla',a:'Jardim da Orla, Embaré, Santos, SP',ll:[-23.9765,-46.3170],ap:1},
+ mk1:{n:'Mercado · R. Oswaldo Cochrane, 81',a:'Rua Oswaldo Cochrane, 81, Embaré, Santos, SP',ll:[-23.9740,-46.3163]},
+ mk7:{n:'Mercado · Av. Siqueira Campos, 587',a:'Avenida Siqueira Campos, 587, Embaré, Santos, SP',ll:[-23.9715,-46.3175],ap:1,gc:1500},
  mk2:{n:'Carrefour (no Praiamar)',a:'Carrefour, Rua Alexandre Martins, 80, Santos, SP',ll:[-23.9793,-46.3108],ap:1},
- mk3:{n:'Pão de Açúcar, Av. Bartolomeu de Gusmão, 45',a:'Pão de Açúcar, Avenida Bartolomeu de Gusmão, 45, Santos, SP',ll:[-23.9810,-46.3080],ap:1,gc:1500}
+ mk3:{n:'Pão de Açúcar · Av. Bartolomeu de Gusmão, 45',a:'Pão de Açúcar, Avenida Bartolomeu de Gusmão, 45, Santos, SP',ll:[-23.9810,-46.3080],ap:1,gc:1500},
+ mk4:{n:'Pão de Açúcar · Av. Presidente Wilson, 94',a:'Pão de Açúcar, Avenida Presidente Wilson, 94, Santos, SP',ll:[-23.9677,-46.3455],ap:1,gc:2500},
+ mk5:{n:'Pão de Açúcar · Av. Conselheiro Nébias, 568',a:'Pão de Açúcar, Avenida Conselheiro Nébias, 568, Santos, SP',ll:[-23.9640,-46.3290],ap:1,gc:2500},
+ pele:{n:'Museu Pelé',a:'Museu Pelé, Centro Histórico, Santos, SP',ll:[-23.9355,-46.3260],ap:1,gc:3500},
+ cafe:{n:'Museu do Café',a:'Museu do Café, Centro Histórico, Santos, SP',ll:[-23.9352,-46.3255],ap:1,gc:3500},
+ serr:{n:'Monte Serrat (funicular)',a:'Monte Serrat, Santos, SP',ll:[-23.9335,-46.3170],ap:1,gc:4000},
+ orq:{n:'Orquidário Municipal',a:'Orquidário Municipal de Santos, Santos, SP',ll:[-23.9625,-46.3290],ap:1,gc:3500},
+ bq:{n:'Biquinha de Anchieta (São Vicente)',a:'Biquinha de Anchieta, São Vicente, SP',ll:[-23.9707,-46.3868],ap:1,gc:2500},
+ tel:{n:'Teleférico de São Vicente',a:'Teleférico de São Vicente, São Vicente, SP',ll:[-23.9700,-46.3900],ap:1,gc:3500}
 };
 const M=[
  {id:'a1',c:'mga',t:'Sair de casa',ic:'home',o:['casa'],d:20,h:'Saída à noite, rumo à rodoviária'},
  {id:'a2',c:'mga',t:'Rodoviária de Maringá',ic:'bus',o:['rodo'],d:20,h:'Embarque à noite, destino Barra Funda'},
- {id:'p1',c:'sp',t:'Chegada em São Paulo',ic:'bus',o:['barra'],d:21,h:'Terminal Barra Funda, segunda de manhã'},
- {id:'p2',c:'sp',t:'Encontrar os pais da Nathalia',ic:'heart',o:['m25'],d:21,h:'Ponto de encontro na 25 de Março'},
- {id:'p3',c:'sp',t:'Almoço no Ravi',ic:'fork',o:['hpA','hpP'],d:21,h:'Hi Pokee do chef Ravi Leite · 2 unidades'},
- {id:'s1',c:'santos',t:'Chegar ao Airbnb',ic:'home',o:['bnb'],d:21,h:'Check-in e base da viagem'},
- {id:'s2',c:'santos',t:'Shopping Ponta da Praia',ic:'bag',o:['prm'],h:'Praiamar, o maior shopping da região'},
- {id:'s3',c:'santos',t:'Presentes Karina e Gerson',ic:'gift',o:['prm','m25'],h:'Praiamar ou 25 de Março'},
- {id:'s4',c:'santos',t:'Almoço com Giovana e Lucas',ic:'people',o:['bab','praia','orla'],h:'Babbo Américo, no Gonzaga · ou encontro na praia'},
- {id:'s5',c:'santos',t:'Natal na casa dos Lugli',ic:'tree',o:[],h:'Falta o endereço'},
- {id:'s6',c:'santos',t:'Museu da Vila Belmiro',ic:'ball',o:['vb'],h:'Memorial das Conquistas do Santos FC'},
- {id:'s7',c:'santos',t:'Aquário',ic:'fish',o:['aq'],h:'Aquário Municipal, Ponta da Praia'},
- {id:'s8',c:'santos',t:'Encontrar Jaime',ic:'person',o:['gz'],h:'Provavelmente em São Vicente'},
- {id:'s9',c:'santos',t:'Mercado da semana',ic:'cart',o:['mk1','mk2','mk3'],h:'Mercados perto do Airbnb'}
+ {id:'p1',c:'sp',g:'Segunda, dia 21',t:'Chegada em São Paulo',ic:'bus',o:['barra'],d:21,h:'Terminal Barra Funda, segunda de manhã'},
+ {id:'p4',c:'sp',g:'Segunda, dia 21',t:'Metrô até a 25 de Março',ic:'metro',o:['stPed','stSb'],d:21,tr:1,h:'Barra Funda pela Linha 3-Vermelha: direto até Pedro II, ou até a Sé e Linha 1-Azul até São Bento'},
+ {id:'p2',c:'sp',g:'Segunda, dia 21',t:'Encontrar os pais da Nathalia',ic:'heart',o:['m25'],d:21,h:'Ponto de encontro na 25 de Março'},
+ {id:'p5',c:'sp',g:'Segunda, dia 21',t:'Metrô até o Ravi',ic:'metro',o:['stCon','stOsc'],d:21,tr:1,h:'Confira no Maps qual combinação é a mais rápida na hora'},
+ {id:'p3',c:'sp',g:'Segunda, dia 21',t:'Almoço no Ravi',ic:'fork',o:['hpA','hpP'],d:21,tr:1,h:'Hi Pokee do chef Ravi Leite · 2 unidades'},
+ {id:'p6',c:'sp',g:'Segunda, dia 21',t:'Rumo a Santos',ic:'bus',o:['jab'],d:21,tr:1,h:'Se for de ônibus: Terminal Jabaquara (Linha 1-Azul), onde saem ônibus para Santos'},
+ {id:'q1',c:'sp',g:'Dia 25 em São Paulo',t:'Avenida Paulista e MASP',ic:'tower',o:['masp'],d:25,tr:1,h:'Passeio a pé pela Paulista, com o Parque Trianon do lado'},
+ {id:'q2',c:'sp',g:'Dia 25 em São Paulo',t:'Parque Ibirapuera',ic:'tree',o:['ibi'],d:25,tr:1,h:'Parque grande para caminhar e descansar'},
+ {id:'q3',c:'sp',g:'Dia 25 em São Paulo',t:'Mercadão Municipal',ic:'cart',o:['merc'],d:25,tr:1,h:'Perto da 25 de Março'},
+ {id:'q4',c:'sp',g:'Dia 25 em São Paulo',t:'Liberdade',ic:'lantern',o:['lib'],d:25,tr:1,h:'Bairro japonês, comida e feirinha'},
+ {id:'q5',c:'sp',g:'Dia 25 em São Paulo',t:'Beco do Batman',ic:'art',o:['beco'],d:25,tr:1,h:'Vila Madalena · grafites'},
+ {id:'q6',c:'sp',g:'Dia 25 em São Paulo',t:'Pinacoteca e Estação da Luz',ic:'museum',o:['luz'],d:25,tr:1,h:'Centro histórico'},
+ {id:'s1',c:'santos',g:'Missões principais',t:'Chegar ao Airbnb',ic:'home',o:['bnb'],d:21,h:'Check-in e base da viagem'},
+ {id:'s2',c:'santos',g:'Missões principais',t:'Shopping Ponta da Praia',ic:'bag',o:['prm','mir','bal'],h:'Praiamar é o maior da região'},
+ {id:'s3',c:'santos',g:'Missões principais',t:'Presentes Karina e Gerson',ic:'gift',o:['prm','m25','mir'],h:'Praiamar, Miramar ou 25 de Março'},
+ {id:'s4',c:'santos',g:'Missões principais',t:'Almoço com Giovana e Lucas',ic:'people',o:['bab','praia','orla'],h:'Babbo Américo, no Gonzaga · ou encontro na praia'},
+ {id:'s5',c:'santos',g:'Missões principais',t:'Natal na casa dos Lugli',ic:'tree',o:[],h:'Falta o endereço'},
+ {id:'s6',c:'santos',g:'Missões principais',t:'Museu da Vila Belmiro',ic:'ball',o:['vb'],h:'Memorial das Conquistas do Santos FC'},
+ {id:'s7',c:'santos',g:'Missões principais',t:'Aquário',ic:'fish',o:['aq'],h:'Aquário Municipal, Ponta da Praia'},
+ {id:'s8',c:'santos',g:'Missões principais',t:'Encontrar Jaime',ic:'person',o:['gz'],h:'Provavelmente em São Vicente'},
+ {id:'s9',c:'santos',g:'Missões principais',t:'Mercado da semana',ic:'cart',o:['mk1','mk7','mk2','mk3','mk4','mk5'],h:'Do mais perto ao mais longe do Airbnb'},
+ {id:'x1',c:'santos',g:'Missões extras',t:'Chocolate do Elefante Branco',ic:'choc',o:['prm','mir','mk3','mk4'],d:24,h:'Escolha o chocolate no shopping ou no mercado'},
+ {id:'x2',c:'santos',g:'Missões extras',t:'Sorvete da ceia de Natal',ic:'ice',o:['itan','fre','roy','ogg'],d:24,h:'Sorveteria, para buscar no dia 24 no fim da tarde'},
+ {id:'x3',c:'santos',g:'Missões extras',t:'Onde comer em Santos',ic:'fork',o:['bab','lil','dona','kab','van','jg','chp','oli'],h:'Opções de restaurante · toque para ver a distância'},
+ {id:'x4',c:'santos',g:'Missões extras',t:'Pôr do sol no Jardim da Orla',ic:'sun',o:['orla'],h:'Maior jardim de orla do mundo, perto do Airbnb'},
+ {id:'x5',c:'santos',g:'Missões extras',t:'Museu Pelé',ic:'museum',o:['pele'],h:'Centro Histórico'},
+ {id:'x6',c:'santos',g:'Missões extras',t:'Museu do Café',ic:'museum',o:['cafe'],h:'Centro Histórico · junto com o Museu Pelé'},
+ {id:'x7',c:'santos',g:'Missões extras',t:'Monte Serrat',ic:'cable',o:['serr'],h:'Funicular e vista da cidade'},
+ {id:'x8',c:'santos',g:'Missões extras',t:'Orquidário Municipal',ic:'flower',o:['orq'],h:'Passeio tranquilo para a família'},
+ {id:'x9',c:'santos',g:'Missões extras',t:'Teleférico e Biquinha',ic:'cable',o:['tel','bq'],h:'São Vicente, perto da praia do Jaime'}
 ];
 const CITY={
  mga:{name:'Maringá',c:[-23.4318,-51.9060],mpu:6,ang:0,org:['casa','rodo'],home:['casa','rodo']},
@@ -207,6 +307,16 @@ const ICONS={
  heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
  home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
  bus:'<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 20v-3M16 20v-3"/>',
+ choc:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 9h12M6 15h12M12 3v18"/>',
+ ice:'<path d="M8 11l4 10 4-10"/><path d="M7 11a5 5 0 0 1 10 0z"/><path d="M12 6V3"/>',
+ museum:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ cable:'<path d="M3 5l18 4M12 7v4"/><rect x="7" y="11" width="10" height="7" rx="1.5"/>',
+ flower:'<circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C12 5 9 4 9 4s-1 3 3 5.5zM14.5 12C19 12 20 9 20 9s-3-1-5.5 3zM12 14.5C12 19 15 20 15 20s1-3-3-5.5zM9.5 12C5 12 4 15 4 15s3 1 5.5-3z"/>',
+ metro:'<rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M9 17l-2 4M15 17l2 4"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/>',
+ tower:'<path d="M3 8h18v3H3zM6 11v10M18 11v10M3 21h18"/>',
+ lantern:'<path d="M9 3h6M8 5h8v12H8zM12 17v4M8 11h8"/>',
+ art:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
  pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
  nav:'<path d="M4 11l16-7-7 16-2-7z"/>'
@@ -214,9 +324,10 @@ const ICONS={
 const ico=(n,sz=20)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
 /* ================= ESTADO ================= */
-let S={done:{},day:{},note:{},cust:{},opt:{},geo:{},org:{},sel:{mga:'a1',sp:'p1',santos:'s1'},tab:'santos',open:false};
+let S={theme:'dark',done:{},day:{},note:{},cust:{},opt:{},geo:{},org:{},sel:{mga:'a1',sp:'p1',santos:'s1'},tab:'santos',open:false};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(S,r)}catch(e){}
 ['done','day','note','cust','opt','geo','org'].forEach(k=>{if(!S[k])S[k]={}});
+if(S.theme!=='light')S.theme='dark';
 S.sel=Object.assign({mga:'a1',sp:'p1',santos:'s1'},S.sel);
 if(!['mga','sp','santos','trip'].includes(S.tab))S.tab='santos';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -240,7 +351,7 @@ function plc(m){
   if(cu&&cu.ll)return{n:cu.a||m.t,a:cu.a,ll:cu.ll,ap:0,city:cityOf(cu.ll),cust:1};
   const id=m.o[S.opt[m.id]||0];
   if(!id)return null;
-  const p=P[id];return{id,n:p.n,a:p.a,ll:placeLL(id),ap:p.ap&&!S.geo[id],city:cityOf(placeLL(id))};
+  const p=P[id];return{id,n:p.n,a:p.a,dest:p.dest,ll:placeLL(id),ap:p.ap&&!S.geo[id],city:cityOf(placeLL(id))};
 }
 function originOf(c){
   const list=CITY[c].org,i=S.org[c]||0;
@@ -251,12 +362,17 @@ function originOf(c){
 /* ================= MAPAS (canvas) ================= */
 const cv=$('#cv'),cx=cv.getContext('2d'),ov=$('#ov'),gMk=$('#mks'),gMe=$('#me'),gAr=$('#areas'),gRt=$('#routeL'),sheet=$('#sheet');
 let dpr=Math.min(window.devicePixelRatio||1,2),vw=innerWidth,vh=innerHeight,TOP=64;
-const WATER={santos:'#5bbad7',sp:'#d6dce5',mga:'#d6dce5'};
+const THEMES={
+ light:{water:'#5bbad7',land:'#d6dce5',tbg:'#dfe5ee',blk:['#c2ccdf','#b8c4d9','#c9d2e2','#bcc8dc'],st:'#fff',stw:4,h1:'rgba(159,224,238,.22)',h2:'rgba(159,224,238,.45)',isl:'#9fe0ee',islf:'#ecd9a0',main:'#d4dbe4',grn:'#a9d3a3',sand:'#e8d08f',island:'#d3d9e2',orla:'#a8d5a2',rc:'#a9b5c6',rf:'#fff',xc:'#b9c3d1',bound:'#fff',tie:'#a9d3a3',tieo:'#fff',tie2:'#67bfdc',park:'#a9d6a3',lake:'#6fc6df',mc:'#9aa8bb',meta:'#4db4d3',mcase:'#fff'},
+ dark:{water:'#06173f',land:'#0d2a66',tbg:'#0f2f6e',blk:['#1a4590','#173d82','#1d4c9c','#15387a'],st:'#5f95e6',stw:2.6,h1:'rgba(50,120,235,.16)',h2:'rgba(70,150,250,.30)',isl:'#1d57ad',islf:'#2e72bd',main:'#0e2c68',grn:'#1f9a82',sand:'#cdb878',island:'#0f2f6f',orla:'#29b096',rc:'#2a58ad',rf:'#a3cbff',xc:'#3a6cc4',bound:'#3a6fd4',tie:'#1f9a82',tieo:'#2f7fe0',tie2:'#08245c',park:'#1f9a82',lake:'#2a7bd6',mc:'#2a58ad',meta:'#06173f',mcase:'#06173f'}
+};
+let TH=THEMES[S.theme];
+const wcol=()=>curCity==='santos'?TH.water:TH.land;
 const TILE={};
 function tile(seed){
   const t=document.createElement('canvas');t.width=t.height=192;const g=t.getContext('2d'),R=rng(seed);
-  g.fillStyle='#dfe5ee';g.fillRect(0,0,192,192);
-  const cols=['#c2ccdf','#b8c4d9','#c9d2e2','#bcc8dc'];
+  g.fillStyle=TH.tbg;g.fillRect(0,0,192,192);
+  const cols=TH.blk;
   for(let y=0;y<192;y+=48)for(let x=0;x<192;x+=48){
     g.fillStyle=cols[(R()*4)|0];
     const r=R();
@@ -264,7 +380,7 @@ function tile(seed){
     else if(r<.8){g.fillRect(x+5,y+5,17,38);g.fillStyle=cols[(R()*4)|0];g.fillRect(x+26,y+5,17,38)}
     else{g.fillRect(x+5,y+5,38,17);g.fillStyle=cols[(R()*4)|0];g.fillRect(x+5,y+26,38,17)}
   }
-  g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();
+  g.strokeStyle=TH.st;g.lineWidth=TH.stw;g.beginPath();
   for(let i=0;i<=192;i+=48){g.moveTo(i,0);g.lineTo(i,192);g.moveTo(0,i);g.lineTo(192,i)}
   g.stroke();
   return t;
@@ -300,10 +416,10 @@ function offsetLine(pts,off){
     return[p[0]+dy*off,p[1]-dx*off];
   });
 }
-const road=(cx2,path,w,cw,s,cas='#a9b5c6')=>{
+const road=(cx2,path,w,cw,s,cas=TH.rc)=>{
   cx2.lineCap='round';cx2.lineJoin='round';
   cx2.strokeStyle=cas;cx2.lineWidth=cw/s;cx2.stroke(path);
-  cx2.strokeStyle='#fff';cx2.lineWidth=w/s;cx2.stroke(path);
+  cx2.strokeStyle=TH.rf;cx2.lineWidth=w/s;cx2.stroke(path);
 };
 
 const BG={};
@@ -327,17 +443,17 @@ function buildSantos(){
   const isl=[[-24.0060,-46.3300,34,12],[-24.0010,-46.3650,22,9],[-24.0100,-46.2980,16,8]].map(([la,lo,rx,ry])=>{const [x,y]=W(la,lo),p=new Path2D();p.ellipse(x,y,rx,ry,-.3,0,6.3);return p});
   BG[c]={draw(g,s){
     g.lineJoin='round';
-    g.strokeStyle='#fff';g.lineWidth=1.6/s;g.stroke(bound);
-    isl.forEach(p=>{g.fillStyle='#9fe0ee';g.fill(p);g.strokeStyle='#9fe0ee';g.lineWidth=14;g.stroke(p);g.fillStyle='#ecd9a0';g.fill(p)});
-    g.strokeStyle='rgba(159,224,238,.22)';g.lineWidth=170/m;g.stroke(island);g.stroke(mainland);
-    g.strokeStyle='rgba(159,224,238,.45)';g.lineWidth=70/m;g.stroke(island);g.stroke(mainland);
-    g.fillStyle='#d4dbe4';g.fill(mainland);
-    g.save();g.clip(mainland);g.fillStyle=pat;g.globalAlpha=.55;g.fillRect(-900,-700,1800,1400);g.globalAlpha=1;g.fillStyle='#a9d3a3';g.fill(green);g.restore();
-    g.strokeStyle='#e8d08f';g.lineWidth=9;g.lineCap='round';g.stroke(beach);
-    g.fillStyle='#d3d9e2';g.fill(island);
+    g.strokeStyle=TH.bound;g.lineWidth=1.6/s;g.stroke(bound);
+    isl.forEach(p=>{g.fillStyle=TH.isl;g.fill(p);g.strokeStyle=TH.isl;g.lineWidth=14;g.stroke(p);g.fillStyle=TH.islf;g.fill(p)});
+    g.strokeStyle=TH.h1;g.lineWidth=170/m;g.stroke(island);g.stroke(mainland);
+    g.strokeStyle=TH.h2;g.lineWidth=70/m;g.stroke(island);g.stroke(mainland);
+    g.fillStyle=TH.main;g.fill(mainland);
+    g.save();g.clip(mainland);g.fillStyle=pat;g.globalAlpha=.55;g.fillRect(-900,-700,1800,1400);g.globalAlpha=1;g.fillStyle=TH.grn;g.fill(green);g.restore();
+    g.strokeStyle=TH.sand;g.lineWidth=9;g.lineCap='round';g.stroke(beach);
+    g.fillStyle=TH.island;g.fill(island);
     g.save();g.clip(island);g.fillStyle=pat;g.fillRect(-900,-700,1800,1400);
-    g.strokeStyle='#a8d5a2';g.lineWidth=5;g.stroke(orlaGarden);
-    road(g,cross,1.4,2.8,s,'#b9c3d1');
+    g.strokeStyle=TH.orla;g.lineWidth=5;g.stroke(orlaGarden);
+    road(g,cross,1.4,2.8,s,TH.xc);
     av.forEach((p,i)=>road(g,p,i===0?4.4:3.2,i===0?7.4:5.6,s));
     g.restore();
   },areas:[['Santos',-23.9520,-46.3250,'city'],['Ponta da Praia',-23.9850,-46.3005],['Aparecida',-23.9810,-46.3080],['Embaré',-23.9755,-46.3245],['Boqueirão',-23.9740,-46.3280],['Gonzaga',-23.9710,-46.3350],['José Menino',-23.9700,-46.3470],['Vila Belmiro',-23.9560,-46.3400],['Centro',-23.9400,-46.3290],['São Vicente',-23.9680,-46.3830,'city2'],['Guarujá',-23.9650,-46.2700]]};
@@ -349,20 +465,43 @@ function buildCityGrid(c,seed,pitch,extra){
 }
 function spExtra(c){
   const W=(la,lo)=>toW(c,la,lo);
-  const tiete=smoothOpen(densify([[-23.5160,-46.7300],[-23.5120,-46.6800],[-23.5145,-46.6500],[-23.5110,-46.6200],[-23.5140,-46.5800]].map(p=>W(...p)),30));
-  const pauli=line([W(-23.5555,-46.6625),W(-23.5700,-46.6445)]),aug=line([W(-23.5665,-46.6700),W(-23.5495,-46.6475)]);
-  const reb=line([W(-23.5200,-46.6720),W(-23.5600,-46.6740),W(-23.5900,-46.6760)]);
-  const marg=line([W(-23.5330,-46.6800),W(-23.5360,-46.6450),W(-23.5430,-46.6150)]);
-  const park=smoothClosed([[-23.5800,-46.6700],[-23.5780,-46.6560],[-23.5900,-46.6520],[-23.5940,-46.6650]].map(p=>W(...p)));
-  const lake=new Path2D();{const [x,y]=W(-23.5865,-46.6600);lake.ellipse(x,y,9,5,.4,0,6.3)}
+  const riv=pts=>smoothOpen(densify(pts.map(p=>W(...p)),30));
+  const tiete=riv([[-23.5170,-46.7600],[-23.5120,-46.7300],[-23.5150,-46.6900],[-23.5130,-46.6600],[-23.5110,-46.6200],[-23.5150,-46.5800]]);
+  const pinh=riv([[-23.5160,-46.7420],[-23.5330,-46.7280],[-23.5560,-46.7160],[-23.5800,-46.7060],[-23.6050,-46.7020],[-23.6300,-46.7050]]);
+  const L=pts=>line(pts.map(p=>W(...p)));
+  const pauli=L([[-23.5555,-46.6625],[-23.5620,-46.6550],[-23.5700,-46.6450]]);
+  const maio=L([[-23.5440,-46.6420],[-23.5560,-46.6480],[-23.5700,-46.6520],[-23.5860,-46.6580]]);
+  const reb=L([[-23.5200,-46.6740],[-23.5500,-46.6740],[-23.5800,-46.6760],[-23.6000,-46.6780]]);
+  const faria=L([[-23.5560,-46.6870],[-23.5700,-46.6890],[-23.5920,-46.6900]]);
+  const mino=L([[-23.5360,-46.6520],[-23.5370,-46.6620],[-23.5410,-46.6760]]);
+  const marg=L([[-23.5330,-46.6900],[-23.5360,-46.6450],[-23.5430,-46.6150]]);
+  const est=L([[-23.5500,-46.6330],[-23.5470,-46.6150],[-23.5420,-46.5900]]);
+  const blob=(pts)=>smoothClosed(pts.map(p=>W(...p)));
+  const ibi=blob([[-23.5830,-46.6650],[-23.5830,-46.6550],[-23.5900,-46.6530],[-23.5940,-46.6600],[-23.5900,-46.6660]]);
+  const vl=blob([[-23.5420,-46.7280],[-23.5420,-46.7180],[-23.5500,-46.7180],[-23.5500,-46.7270]]);
+  const ab=blob([[-23.5170,-46.6760],[-23.5170,-46.6690],[-23.5240,-46.6690],[-23.5240,-46.6760]]);
+  const luz=blob([[-23.5350,-46.6350],[-23.5350,-46.6310],[-23.5380,-46.6310],[-23.5380,-46.6350]]);
+  const tri=blob([[-23.5625,-46.6560],[-23.5640,-46.6540],[-23.5655,-46.6555],[-23.5640,-46.6575]]);
+  const lake=new Path2D();{const [x,y]=W(-23.5880,-46.6580);lake.ellipse(x,y,6,3.4,.5,0,6.3)}
+  const ML=[
+   ['#e0383e',[[-23.5255,-46.6674],[-23.5336,-46.6595],[-23.5390,-46.6510],[-23.5436,-46.6428],[-23.5503,-46.6336],[-23.5484,-46.6283],[-23.5460,-46.6180]]],
+   ['#1f6fd6',[[-23.5290,-46.6290],[-23.5362,-46.6332],[-23.5441,-46.6338],[-23.5503,-46.6336],[-23.5557,-46.6355],[-23.5754,-46.6419],[-23.6000,-46.6400],[-23.6465,-46.6415]]],
+   ['#1faa59',[[-23.5460,-46.6740],[-23.5580,-46.6605],[-23.5612,-46.6563],[-23.5667,-46.6486],[-23.5754,-46.6419]]],
+   ['#f3c615',[[-23.5362,-46.6332],[-23.5436,-46.6428],[-23.5461,-46.6513],[-23.5550,-46.6613],[-23.5615,-46.6689],[-23.5643,-46.6753],[-23.5675,-46.6891],[-23.5667,-46.7019]]]
+  ].map(([col,pts])=>({col,p:smoothOpen(pts.map(q=>W(...q))),st:pts.map(q=>W(...q))}));
   return{draw(g,s){
-    g.lineCap='round';
-    g.strokeStyle='#a9d3a3';g.lineWidth=60/12;g.stroke(tiete);
-    g.strokeStyle='#fff';g.lineWidth=34/12;g.stroke(tiete);
-    g.strokeStyle='#67bfdc';g.lineWidth=26/12;g.stroke(tiete);
-    g.fillStyle='#a9d6a3';g.fill(park);g.fillStyle='#6fc6df';g.fill(lake);
-    road(g,marg,5,9,s,'#9aa8bb');road(g,reb,4.4,7.4,s);road(g,pauli,5,8,s);road(g,aug,3.6,6.2,s);
-  },areas:[['São Paulo',-23.5390,-46.6560,'city'],['Barra Funda',-23.5290,-46.6620],['Centro',-23.5470,-46.6370],['Av. Paulista',-23.5620,-46.6520],['Jardins',-23.5640,-46.6690],['Pinheiros',-23.5660,-46.6860],['Rio Tietê',-23.5160,-46.6560]]};
+    g.lineCap='round';g.lineJoin='round';
+    [tiete,pinh].forEach(r=>{
+      g.strokeStyle=TH.tie;g.lineWidth=64/12;g.stroke(r);
+      g.strokeStyle=TH.tieo;g.lineWidth=34/12;g.stroke(r);
+      g.strokeStyle=TH.tie2;g.lineWidth=26/12;g.stroke(r);
+    });
+    g.fillStyle=TH.park;[ibi,vl,ab,luz,tri].forEach(p=>g.fill(p));g.fillStyle=TH.lake;g.fill(lake);
+    road(g,marg,5,9,s,TH.mc);road(g,reb,4.4,7.4,s);road(g,maio,4.6,7.6,s);road(g,faria,4,6.8,s);road(g,est,4,6.8,s);road(g,mino,3,5.4,s);road(g,pauli,5.4,8.6,s);
+    ML.forEach(l=>{g.strokeStyle=TH.mcase;g.lineWidth=8/s;g.stroke(l.p);});
+    ML.forEach(l=>{g.strokeStyle=l.col;g.lineWidth=4.4/s;g.stroke(l.p);});
+    ML.forEach(l=>l.st.forEach(([x,y])=>{g.beginPath();g.arc(x,y,3.4/s,0,6.3);g.fillStyle='#fff';g.fill();g.lineWidth=1.8/s;g.strokeStyle=l.col;g.stroke()}));
+  },areas:[['São Paulo',-23.5320,-46.6420,'city'],['Barra Funda',-23.5290,-46.6690],['Sé',-23.5503,-46.6336],['São Bento',-23.5436,-46.6360],['Centro',-23.5450,-46.6400],['Liberdade',-23.5600,-46.6330],['Brás',-23.5440,-46.6190],['Av. Paulista',-23.5640,-46.6490],['Consolação',-23.5565,-46.6650],['Jardins',-23.5690,-46.6650],['Pinheiros',-23.5660,-46.6860],['Vila Madalena',-23.5560,-46.6900],['Ibirapuera',-23.5880,-46.6640],['Rio Tietê',-23.5105,-46.6560],['Rio Pinheiros',-23.5800,-46.7090]]};
 }
 function mgaExtra(c){
   const W=(la,lo)=>toW(c,la,lo);
@@ -373,7 +512,7 @@ function mgaExtra(c){
 /* ================= CÂMERA ================= */
 let cam={x:0,y:0,s:.8},curCity=null,raf=0,anim=0,dirty=true;
 const MINS=.3,MAXS=4;
-const sheetH=()=>S.open?Math.min(Math.round(vh*.6),520):Math.min(300,Math.round(vh*.46));
+const sheetH=()=>S.open?Math.min(Math.round(vh*.66),560):Math.min(340,Math.round(vh*.5));
 const ys=()=>TOP+(vh-TOP-sheetH())/2;
 function sched(){if(!raf)raf=requestAnimationFrame(render)}
 function fitPts(pts,pad){
@@ -410,7 +549,7 @@ let cache=null,bt=0;
 const bake=()=>{
   const bw=Math.round(vw*1.7*dpr),bh=Math.round(vh*1.7*dpr),s=cam.s;
   if(!cache||cache.c.width!==bw||cache.c.height!==bh){const c=document.createElement('canvas');c.width=bw;c.height=bh;cache={c,g:c.getContext('2d')}}
-  const g=cache.g;g.setTransform(1,0,0,1,0,0);g.fillStyle=WATER[curCity];g.fillRect(0,0,bw,bh);
+  const g=cache.g;g.setTransform(1,0,0,1,0,0);g.fillStyle=wcol();g.fillRect(0,0,bw,bh);
   g.setTransform(dpr*s,0,0,dpr*s,(bw/2)-cam.x*dpr*s,(bh/2)-cam.y*dpr*s);
   BG[curCity].draw(g,s);
   cache.x=cam.x;cache.y=cam.y;cache.s=s;cache.city=curCity;cache.dpr=dpr;
@@ -421,7 +560,7 @@ function render(){
   if(!cache||cache.city!==curCity||cache.dpr!==dpr)bake();
   const sc=s/cache.s,cw=cache.c.width/dpr*sc,ch=cache.c.height/dpr*sc;
   const px=(cache.x-vx)*s-cw/2,py=(cache.y-vy)*s-ch/2;
-  cx.setTransform(1,0,0,1,0,0);cx.fillStyle=WATER[curCity];cx.fillRect(0,0,cv.width,cv.height);
+  cx.setTransform(1,0,0,1,0,0);cx.fillStyle=wcol();cx.fillRect(0,0,cv.width,cv.height);
   cx.setTransform(dpr,0,0,dpr,0,0);cx.drawImage(cache.c,px,py,cw,ch);
   const covered=px<=0&&py<=0&&px+cw>=vw&&py+ch>=vh;
   clearTimeout(bt);
@@ -430,6 +569,7 @@ function render(){
   const X=wx=>((wx-vx)*s).toFixed(1),Y=wy=>((wy-vy)*s).toFixed(1);
   mkEls.forEach(e=>e.g.setAttribute('transform',`translate(${X(e.x)} ${Y(e.y)})`));
   arEls.forEach(e=>e.g.setAttribute('transform',`translate(${X(e.x)} ${Y(e.y)})`));
+  declutter(vx,vy,s);
   if(meEl)meEl.g.setAttribute('transform',`translate(${X(meEl.x)} ${Y(meEl.y)})`);
   if(gpsEl)gpsEl.g.setAttribute('transform',`translate(${X(gpsEl.x)} ${Y(gpsEl.y)})`);
   if(routeData){
@@ -437,6 +577,47 @@ function render(){
     const d=rpath(pp,14);
     routeData.a.setAttribute('d',d);routeData.b.setAttribute('d',d);
   }
+}
+function declutter(vx,vy,s){
+  const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+  mkEls.forEach(e=>{e.sx=(e.x-vx)*s;e.sy=(e.y-vy)*s});
+  /* afasta pinos que ficariam um em cima do outro */
+  for(let it=0;it<6;it++){
+    for(let i=0;i<mkEls.length;i++)for(let j=i+1;j<mkEls.length;j++){
+      const a=mkEls[i],b=mkEls[j];let dx=b.sx-a.sx,dy=b.sy-a.sy,d=Math.hypot(dx,dy);
+      if(d>=34)continue;
+      if(d<.5){const an=(i*2.4+j)*1.7;dx=Math.cos(an);dy=Math.sin(an);d=1}
+      const push=(34-d)/2,ux=dx/d,uy=dy/d;
+      if(a.sel){b.sx+=ux*push*2;b.sy+=uy*push*2}
+      else if(b.sel){a.sx-=ux*push*2;a.sy-=uy*push*2}
+      else{a.sx-=ux*push;a.sy-=uy*push;b.sx+=ux*push;b.sy+=uy*push}
+    }
+  }
+  mkEls.forEach(e=>e.g.setAttribute('transform',`translate(${e.sx.toFixed(1)} ${e.sy.toFixed(1)})`));
+  const pins=mkEls.map(e=>[e.sx-15,e.sy-15,e.sx+15,e.sy+15]);
+  if(meEl){const x=(meEl.x-vx)*s,y=(meEl.y-vy)*s;pins.push([x-22,y-22,x+22,y+22])}
+  const placed=[];
+  const order=mkEls.map((e,i)=>i).sort((a,b)=>(mkEls[b].sel-mkEls[a].sel)||(mkEls[a].sy-mkEls[b].sy));
+  order.forEach(i=>{
+    const e=mkEls[i];if(!e.lbl)return;
+    const x=e.sx,y=e.sy,w=e.w,h=w/2+19;
+    const C=[[0,30,[x-w/2,y+17,x+w/2,y+35]],[0,-21,[x-w/2,y-37,x+w/2,y-19]],[h,4,[x+17,y-9,x+17+w,y+9]],[-h,4,[x-17-w,y-9,x-17,y+9]]];
+    let ok=false;
+    if(e.sel||s>=.55){
+      for(const [dx,ty,r] of C){
+        if(!e.sel&&(r[0]<4||r[2]>vw-4))continue;
+        if(!pins.some((p,j)=>j!==i&&hit(r,p))&&!placed.some(p=>hit(r,p))){placed.push(r);e.lbl.setAttribute('x',dx);e.lbl.setAttribute('y',ty);ok=true;break}
+      }
+      if(!ok&&e.sel){e.lbl.setAttribute('x',0);e.lbl.setAttribute('y',30);placed.push(C[0][2]);ok=true}
+    }
+    e.lbl.style.display=ok?'block':'none';
+  });
+  arEls.forEach(a=>{
+    const x=(a.x-vx)*s,y=(a.y-vy)*s,r=[x-a.w/2,y-a.h,x+a.w/2,y+3];
+    const vis=x>-40&&x<vw+40&&y>0&&y<vh&&!pins.some(p=>hit(r,p))&&!placed.some(p=>hit(r,p));
+    a.t.style.display=vis?'':'none';
+    if(vis)placed.push(r);
+  });
 }
 function rpath(p,r){
   p=p.filter((q,i)=>i===0||Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1])>.5);
@@ -454,7 +635,7 @@ function buildCity(c){
   curCity=c;cache=null;
   if(!BG[c]){if(c==='santos')buildSantos();else if(c==='sp')buildCityGrid('sp',3,240,spExtra);else buildCityGrid('mga',9,220,mgaExtra)}
   gAr.innerHTML='';arEls=[];
-  BG[c].areas.forEach(([n,la,lo,k])=>{const [x,y]=toW(c,la,lo),g=document.createElementNS(NS,'g');g.innerHTML=`<text class="${k==='city'?'city':(k==='city2'?'city':'area')}">${n}</text>`;gAr.appendChild(g);arEls.push({g,x,y})});
+  BG[c].areas.forEach(([n,la,lo,k])=>{const [x,y]=toW(c,la,lo),g=document.createElementNS(NS,'g'),big=k==='city'||k==='city2';g.innerHTML=`<text class="${big?'city':'area'}">${n}</text>`;gAr.appendChild(g);arEls.push({g,x,y,w:n.length*(big?12:6.6)+8,h:big?22:13,t:g.firstChild})});
   paintMarkers();
 }
 function paintMarkers(){
@@ -466,8 +647,8 @@ function paintMarkers(){
   list.forEach(m=>{
     const p=plc(m),[x,y]=toW(c,p.ll[0],p.ll[1]),g=document.createElementNS(NS,'g');
     g.setAttribute('class','mk'+(m.id===sel?' sel':'')+(S.done[m.id]?' done':''));g.dataset.id=m.id;
-    g.innerHTML=`<circle class="pulse" r="15"/><circle r="26" fill="transparent"/><circle class="pin" r="13"/><g transform="translate(-7.5 -7.5) scale(.625)" class="gl">${ICONS[S.done[m.id]?'check':m.ic]}</g><text class="lbl" y="30">${esc(m.t)}</text>`;
-    gMk.appendChild(g);mkEls.push({g,x,y});
+    g.dataset.n=m.t.length;g.innerHTML=`<circle class="pulse" r="15"/><circle r="26" fill="transparent"/><circle class="pin" r="13"/><g transform="translate(-7.5 -7.5) scale(.625)" class="gl">${ICONS[S.done[m.id]?'check':m.ic]}</g><text class="lbl" x="0" y="30" style="text-anchor:middle">${esc(m.t)}</text>`;
+    gMk.appendChild(g);mkEls.push({g,x,y,w:m.t.length*7.4+10,sel:m.id===sel,lbl:g.querySelector('.lbl')});
   });
   paintRoute();
 }
@@ -512,7 +693,7 @@ function paintCard(){
   const cust=S.cust[m.id];
   let opts='';
   if(m.o.length>1&&!(cust&&cust.ll)){
-    opts='<div class="chips">'+m.o.map((id,i)=>{
+    opts='<div class="chips'+(m.o.length>3?' sc':'')+'">'+m.o.map((id,i)=>{
       const q=P[id],ll=placeLL(id),di=distInfo(c,ll),lab=di&&!di.far&&di.d>20?` · ${q.ap&&!S.geo[id]?'~':''}${fmt(di.d)}`:(cityOf(ll)!==c?' · SP':'');
       return`<button class="chip ${i===(S.opt[m.id]||0)?'on':''}" data-opt="${i}">${esc(q.n)}${lab}</button>`}).join('')+'</div>';
   }
@@ -532,16 +713,18 @@ ${opts}${dist}
 function paintList(){
   const c=S.tab,sel=S.sel[c];
   const doneN=inTab(c).filter(m=>S.done[m.id]).length;
+  let lastG='';
   $('#list').innerHTML=`<div class="hd">${CITY[c].name} · ${doneN} de ${inTab(c).length}</div>`+inTab(c).map(m=>{
     const p=plc(m);const loc=p&&p.ll?(p.city!==c?CITY[p.city].name:''):'sem local';
-    return`<button class="row ${m.id===sel?'sel':''} ${S.done[m.id]?'done':''}" data-id="${m.id}"><span class="pn">${ico(m.ic,18)}</span><span class="tx"><div class="t">${esc(m.t)}</div><div class="s">${DL[dayOf(m)]}${loc?' · '+loc:''}</div></span><span class="st">${S.done[m.id]?ico('check',20):''}</span></button>`}).join('')+`<button class="reset" id="rs">Reiniciar todas as missões</button>`;
+    const gh=m.g&&m.g!==lastG?`<div class="hd" style="padding-top:12px;color:#e0489a">${m.g}</div>`:'';lastG=m.g||lastG;
+    return gh+`<button class="row ${m.id===sel?'sel':''} ${S.done[m.id]?'done':''}" data-id="${m.id}"><span class="pn">${ico(m.ic,18)}</span><span class="tx"><div class="t">${esc(m.t)}</div><div class="s">${DL[dayOf(m)]}${loc?' · '+loc:''}</div></span><span class="st">${S.done[m.id]?ico('check',20):''}</span></button>`}).join('')+`<button class="reset" id="rs">Reiniciar todas as missões</button>`;
 }
 function layout(){
   vw=innerWidth;vh=innerHeight;dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);cache=null;
   sheet.style.height=sheetH()+'px';
   const b=`calc(${sheetH()}px + env(safe-area-inset-bottom) + 12px)`;
-  $('#recB').style.bottom=b;$('#gpsB').style.bottom=`calc(${sheetH()}px + env(safe-area-inset-bottom) + 64px)`;
+  $('#recB').style.bottom=b;$('#thB').style.bottom=`calc(${sheetH()}px + env(safe-area-inset-bottom) + 116px)`;$('#gpsB').style.bottom=`calc(${sheetH()}px + env(safe-area-inset-bottom) + 64px)`;
   sched();
 }
 function repaint(){paintTabs();paintCard();paintList();paintMarkers()}
@@ -556,7 +739,7 @@ function select(id,go=true){
 function setTab(t,go=true){
   S.tab=t;save();
   const trip=t==='trip';
-  $('#trip').hidden=!trip;sheet.hidden=trip;$('#recB').hidden=trip;$('#gpsB').hidden=trip;
+  $('#trip').hidden=!trip;sheet.hidden=trip;$('#recB').hidden=trip;$('#gpsB').hidden=trip;$('#thB').hidden=trip;
   paintTabs();
   if(trip){paintTrip();return}
   buildCity(t);layout();repaint();
@@ -568,7 +751,7 @@ function paintTrip(){
   const dd=Math.round((start-today)/864e5);
   const head=now>end?'Viagem concluída':(now>=start?`Dia ${Math.round((today-start)/864e5)+1} de 6`:(dd===1?'Saímos amanhã':`Saímos em ${dd} dias`));
   const km1=Math.round(hav(placeLL('rodo'),placeLL('barra'))/1000),km2=Math.round(hav(placeLL('barra'),placeLL('bnb'))/1000);
-  const flags={20:`À noite: de casa até a rodoviária de Maringá e ônibus para o Terminal Barra Funda (≈ ${km1} km em linha reta).`,21:`Manhã em São Paulo: 25 de Março com os pais da Nathalia e almoço. Depois do almoço, descemos para Santos (≈ ${km2} km em linha reta) até o Airbnb.`,24:'Véspera de Natal',25:'Natal · fim da viagem'};
+  const flags={20:`À noite: de casa até a rodoviária de Maringá e ônibus para o Terminal Barra Funda (≈ ${km1} km em linha reta).`,21:`Manhã em São Paulo: 25 de Março com os pais da Nathalia e almoço. Depois do almoço, descemos para Santos (≈ ${km2} km em linha reta) até o Airbnb.`,24:'Véspera de Natal',25:'Natal · dia em São Paulo (Paulista e passeios)'};
   const dayMs=d=>M.filter(m=>dayOf(m)===d).map(m=>`<button class="mc ${S.done[m.id]?'done':''}" data-id="${m.id}">${ico(m.ic,18)} ${esc(m.t)}</button>`).join('');
   let h=`<div class="wrap"><div class="big"><h2>${head}</h2><div class="sub">20 a 25 de dezembro · ${doneCount()} de ${M.length} missões cumpridas</div></div>`;
   [20,21,22,23,24,25].forEach(d=>{h+=`<div class="day"><h3>${DL[d]}<small>${d===20?'ESTRADA':(d===21?'SÃO PAULO E SANTOS':(d===25?'NATAL':'SANTOS'))}</small></h3>${flags[d]?`<div class="flag">${flags[d]}</div>`:''}${dayMs(d)}</div>`});
@@ -633,12 +816,13 @@ document.addEventListener('click',e=>{
     const q=p&&(p.a||(p.ll&&p.ll.join(',')));
     if(!q){toast('ADICIONE O LOCAL','Toque no lápis e informe o endereço');openEdit();return}
     const dest=p.ll&&!p.ap?p.ll.join(','):q;
-    let u='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.a||dest);
+    let u='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.dest||p.a||dest)+(m.tr?'&travelmode=transit':'');
     if(!o.gps&&o.a)u+='&origin='+encodeURIComponent(o.a);
     window.open(u,'_blank','noopener');return}
   if(t.closest('#edB')){openEdit();return}
   if(t.closest('#rs')){if(confirm('Zerar todas as missões cumpridas?')){S.done={};save();repaint()}return}
   if(t.closest('#recB')){const all=!recAll;recAll=all;all?focusAll():focusSel();return}
+  if(t.closest('#thB')){S.theme=S.theme==='dark'?'light':'dark';save();applyTheme();return}
   if(t.closest('#gpsB')){if(gpsId){stopGPS();paintRoute()}else startGPS();return}
 });
 let recAll=false;
@@ -699,7 +883,14 @@ ov.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);ca
 })();
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layout,120)});
 
+function applyTheme(rebuild=true){
+  document.body.classList.toggle('dark',S.theme==='dark');
+  TH=THEMES[S.theme];
+  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=TH.meta;
+  if(rebuild){for(const k in BG)delete BG[k];cache=null;if(S.tab!=='trip'){buildCity(S.tab);sched()}}
+}
 /* ================= INÍCIO ================= */
+applyTheme(false);
 layout();
 setTab(S.tab,false);
 if(S.tab!=='trip'){

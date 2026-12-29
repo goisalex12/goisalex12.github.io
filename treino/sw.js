@@ -1,6 +1,6 @@
 // Muda a versão a cada atualização do treino para o celular baixar a nova.
-const VERSION = "treino-alex-v15";
-const FILES = ["./", "index.html", "manifest-v4.json", "icons/v4/icon-192.png", "icons/v4/icon-512.png", "icons/v4/maskable-512.png", "icons/v4/apple-touch-icon.png", "fonts/inter-tight-latin-500-normal.woff2", "fonts/inter-tight-latin-700-normal.woff2", "fonts/inter-tight-latin-800-normal.woff2"];
+const VERSION = "treino-alex-v16";
+const FILES = ["./", "index.html", "manifest-v5.json", "icons/v5/icon-192.png", "icons/v5/icon-512.png", "icons/v5/maskable-512.png", "icons/v5/apple-touch-icon.png", "fonts/inter-tight-latin-500-normal.woff2", "fonts/inter-tight-latin-700-normal.woff2", "fonts/inter-tight-latin-800-normal.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));

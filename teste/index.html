@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alexander Gois · Editor, Social Media e Gestão de Conteúdo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEDEA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+:root{--paper:#EDEDEA;--line:#D8D8D3;--ink:#0B0B0B;--grey:#9C9C98;--red:#E30613;--blue:#4C9FE2;--yel:#F7C600;
+  --f:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--w:1320px;--g:clamp(16px,3vw,32px)}
+html{scroll-behavior:smooth;color-scheme:light}
+body{font-family:var(--f);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.4;overflow-x:clip;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100vw/12) calc(100vw/12)}
+@media(max-width:700px){body{background-size:calc(100vw/6) calc(100vw/6)}}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--g)}
+.grey{color:var(--grey)}
+/* disco (rolo de filme) que gira, como os círculos da referência */
+.disc{width:var(--s,64px);height:var(--s,64px);flex-shrink:0;animation:spin 9s linear infinite}
+.disc.rev{animation-direction:reverse;animation-duration:12s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.num{width:var(--s,56px);height:var(--s,56px);border-radius:50%;background:var(--ink);color:var(--paper);display:inline-grid;place-items:center;font-weight:800;font-size:calc(var(--s,56px)*.42);letter-spacing:-.04em;flex-shrink:0}
+.ar{width:var(--s,48px);height:var(--s,48px);flex-shrink:0;transition:transform .5s var(--ease)}
+a:hover .ar,button:hover .ar{transform:translate(4px,-4px)}
+/* revelar */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .mk{display:block;overflow:hidden}.js .mk>span{display:block;transform:translateY(102%);transition:transform 1.1s var(--ease) var(--d,0s)}
+.js .in .mk>span,.js .mk.in>span{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.js .mk>span{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="disc" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="currentColor"/><circle cx="50" cy="50" r="9" fill="#EDEDEA"/><path d="M50 6v20M88 50H70" stroke="#EDEDEA" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="disc2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="currentColor"/><circle cx="34" cy="50" r="9" fill="#EDEDEA"/><path d="M62 66l14 14" stroke="#EDEDEA" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="arr" viewBox="0 0 100 100"><path d="M18 82L78 22M34 20h46v46" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="square"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/></symbol>
+</defs></svg>
+
+<!-- ===== TOPO ===== -->
+<style>
+.top{display:grid;grid-template-columns:auto 1fr auto;gap:18px 28px;align-items:start;padding-top:22px}
+.brand b{display:block;font-size:clamp(1.6rem,3.2vw,2.6rem);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.brand b+b{color:var(--grey)}
+.brand .discs{display:flex;gap:8px;margin-top:12px;--s:clamp(40px,4.6vw,60px)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;font-size:13px;font-weight:600;line-height:1.25;color:var(--grey);padding-top:6px}
+.meta b{color:var(--ink);display:flex;gap:7px;align-items:baseline}.meta b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);flex-shrink:0;transform:translateY(-1px)}
+.meta nav{display:flex;flex-direction:column;gap:3px}
+.meta nav a{color:var(--ink);font-weight:700}.meta nav a:hover{color:var(--red)}
+.tr{display:flex;align-items:center;gap:10px;--s:clamp(40px,4.6vw,60px)}
+@media(max-width:900px){.top{grid-template-columns:1fr auto}.meta{grid-column:1/-1;grid-row:2;grid-template-columns:1fr 1fr}.meta .m3{display:none}}
+</style>
+<header class="wrap top" id="topo">
+  <div class="brand rv"><b>Alexander Gois</b><b>Editor · Social Media</b>
+    <div class="discs"><svg class="disc"><use href="#disc"/></svg><svg class="disc rev"><use href="#disc2"/></svg></div></div>
+  <div class="meta rv" style="--d:.08s">
+    <p><b>Disponível agora</b>Remoto pra todo o Brasil. Presencial em Maringá, Londrina e São Paulo.</p>
+    <nav aria-label="Seções"><a href="#frentes">O que eu faço</a><a href="#acervo">Trabalhos</a><a href="#cases">Cases</a><a href="#contato">Contato</a></nav>
+    <p class="m3">6 anos transformando material bruto em vídeo, foto e conteúdo que segura a atenção.</p>
+  </div>
+  <a class="tr rv" style="--d:.14s" href="#contato" aria-label="Ir para contato"><svg class="ar"><use href="#arr"/></svg><span class="num">06</span></a>
+</header>
+
+<!-- ===== CAPA ===== -->
+<style>
+.hero{position:relative;padding-top:clamp(28px,5vw,60px)}
+.board{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;max-width:980px;margin:0 auto}
+.tile{position:relative;border-radius:10px;overflow:hidden;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,1.6vw,18px);min-height:clamp(150px,19vw,250px);transition:transform .6s var(--ease)}
+.tile:hover{transform:translateY(-4px)}
+.tile h3{font-size:clamp(1.6rem,4.4vw,3.6rem);font-weight:800;letter-spacing:-.055em;line-height:.9}
+.tile small{font-size:12px;font-weight:700;line-height:1.2;display:block}
+.tile .row{display:flex;align-items:center;gap:8px}
+.tile .num{--s:clamp(34px,3.6vw,46px);background:var(--paper);color:var(--ink)}
+.tile.ph{padding:0}.tile.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.ph .cap{position:relative;margin-top:auto;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.55));display:flex;justify-content:space-between;align-items:end;gap:8px}
+.tile .pl{width:38px;height:38px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center}.tile .pl svg{width:14px;height:14px;margin-left:2px}
+.t-red{background:var(--red)}.t-blue{background:var(--blue);color:var(--ink)}.t-yel{background:var(--yel);color:var(--ink)}.t-pap{background:#F7F7F4;color:var(--ink);border:1.5px solid var(--ink)}
+.t-blue .num,.t-yel .num,.t-pap .num{background:var(--ink);color:var(--paper)}
+.c4{grid-column:span 4}.c8{grid-column:span 8}.c5{grid-column:span 5}.c3{grid-column:span 3}.c6{grid-column:span 6}
+@media(max-width:700px){.board .c4,.board .c5,.board .c3{grid-column:span 6}.board .c8,.board .c6{grid-column:span 12}}
+.list{list-style:none;font-size:13px;font-weight:700;margin-top:10px}
+.list li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid rgba(0,0,0,.22)}
+.t-red .list li{border-color:rgba(255,255,255,.35)}
+.giant{position:relative;z-index:1;font-weight:800;letter-spacing:-.075em;line-height:.78;font-size:clamp(5.4rem,27vw,30rem);white-space:nowrap;margin:clamp(10px,1.6vw,22px) 0 0 -0.04em;pointer-events:none}
+.giant .mk>span{padding-bottom:.06em}
+.lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:end;padding:clamp(22px,3vw,40px) 0 10px}
+.lead p{grid-column:1/7;font-size:clamp(1.25rem,2.3vw,1.9rem);font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.lead p span{color:var(--grey)}
+.cta{grid-column:8/13;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media(max-width:900px){.lead p,.cta{grid-column:1/-1}.cta{justify-content:flex-start}}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 10px 0 22px;border-radius:30px;font-weight:800;font-size:16px;letter-spacing:-.01em;background:var(--ink);color:var(--paper);transition:transform .4s var(--ease),background .3s}
+.btn .ar{--s:22px}
+.btn.red{background:var(--red);color:#fff}.btn.ln{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn i{width:38px;height:38px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center}
+.btn.ln i{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-2px)}
+</style>
+<section class="wrap hero" id="inicio">
+  <div class="board" id="board">
+    <a class="tile t-blue c4 rv" href="#f1"><span class="row"><span class="num">01</span><small>Edição<br>e motion</small></span>
+      <div><h3>Edição</h3><ul class="list"><li>Reels<span>↗</span></li><li>Motion<span>↗</span></li><li>Color<span>↗</span></li></ul></div></a>
+    <button class="tile ph c4 rv" style="--d:.06s" id="hv1b" aria-label="Assistir vídeo"><img id="hv1" alt=""><span class="cap"><small>Assistir</small><span class="pl"><svg><use href="#play"/></svg></span></span></button>
+    <a class="tile t-red c4 rv" style="--d:.12s" href="#f3"><span class="row"><span class="num">03</span><small>Estratégia<br>e redes</small></span>
+      <div><h3>Social Media</h3></div></a>
+    <a class="tile t-pap c5 rv" style="--d:.18s" href="#f2"><span class="row"><span class="num">02</span><small>Câmera<br>e foto</small></span><h3>Filmmaking</h3></a>
+    <a class="tile t-yel c3 rv" style="--d:.24s" href="#f4"><span class="row"><span class="num">04</span></span><h3>Gestão</h3></a>
+    <button class="tile ph c4 rv" style="--d:.3s" data-p="0" aria-label="Ver foto"><img id="hp1" alt=""><span class="cap"><small id="hp1c">Foto</small><span class="pl"><svg><use href="#arr"/></svg></span></span></button>
+  </div>
+  <h1 class="giant" aria-label="Alexander Gois"><span class="mk"><span>Gois</span></span></h1>
+  <div class="lead">
+    <p class="rv">Estrategista de Conteúdo e Audiovisual há 6 anos. <span>Transformo material bruto em vídeo, foto e conteúdo que segura a atenção e gera resultado, do roteiro à entrega final.</span></p>
+    <div class="cta rv" style="--d:.1s">
+      <a class="btn" href="#acervo">Ver trabalhos<i><svg class="ar"><use href="#arr"/></svg></i></a>
+      <a class="btn red" href="https://wa.me/5544988163822?text=Oi%2C%20Alexander!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">WhatsApp<i><svg class="ar"><use href="#arr"/></svg></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FRENTES ===== -->
+<style>
+.ch{position:relative;border-top:2px solid var(--ink);margin-top:clamp(48px,7vw,96px)}
+.chh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding:10px 0;border-bottom:1px solid var(--ink)}
+.band{color:var(--ink);padding:clamp(22px,3.4vw,44px) 0 clamp(26px,3.8vw,52px)}
+.band .in2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,26px);align-items:start}
+.band h2{grid-column:1/8;font-size:clamp(3.2rem,10vw,9.5rem);font-weight:800;letter-spacing:-.065em;line-height:.84}
+.band .no{grid-column:8/13;justify-self:end;display:flex;align-items:center;gap:12px;font-size:clamp(3rem,8vw,7rem);font-weight:800;letter-spacing:-.06em;line-height:1}
+.band .no .num{--s:clamp(54px,6vw,84px)}
+.band .tx{grid-column:1/6;font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.band .it{grid-column:7/13;list-style:none;font-weight:800;font-size:clamp(1rem,1.6vw,1.25rem);letter-spacing:-.02em}
+.band .it li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1.5px solid currentColor}
+.band .it li:last-child{border-bottom:1.5px solid currentColor}
+.band .it li span{opacity:.6;font-weight:700;font-size:.8em;text-align:right}
+.strip{grid-column:1/-1;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.th{flex:0 0 auto;scroll-snap-align:start;height:clamp(220px,26vw,340px);border-radius:10px;overflow:hidden;position:relative;background:var(--ink);transition:transform .5s var(--ease)}
+.th.v,.th.p{aspect-ratio:3/4}.th.h{aspect-ratio:16/9}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .pl{position:absolute;left:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.th .pl svg{width:14px;height:14px;margin-left:2px}
+.th:hover{transform:translateY(-4px)}.th:hover .pl{transform:scale(1.12)}
+.th .lb{position:absolute;right:10px;bottom:12px;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.bk-red{background:var(--red);color:#fff}.bk-blue{background:var(--blue)}.bk-yel{background:var(--yel)}.bk-ink{background:var(--ink);color:var(--paper)}
+.bk-ink .num{background:var(--paper);color:var(--ink)}.bk-red .num{background:#fff;color:var(--red)}
+.full{width:100vw;margin-left:calc(50% - 50vw)}
+@media(max-width:800px){.band h2,.band .tx,.band .it{grid-column:1/-1}.band .no{grid-column:1/-1;justify-self:start;order:-1}}
+</style>
+<div id="frentes"></div>
+<div class="wrap ch rv"><div class="chh"><span>O que eu faço</span><span>4 frentes · do roteiro à entrega</span><span>Alexander Gois</span></div></div>
+<div id="chapters"></div>
+
+<!-- ===== ACERVO ===== -->
+<style>
+.sec{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:clamp(54px,8vw,110px) 0 18px;border-bottom:2px solid var(--ink)}
+.sec h2{font-size:clamp(3rem,11vw,10rem);font-weight:800;letter-spacing:-.07em;line-height:.8}
+.sec p{font-size:14px;font-weight:700;color:var(--grey);max-width:30ch;text-align:right;padding-bottom:6px}
+@media(max-width:700px){.sec{flex-direction:column;align-items:flex-start;gap:10px}.sec p{text-align:left}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0}
+.tab{height:44px;padding:0 18px;border-radius:24px;border:2px solid var(--ink);font-weight:800;font-size:14px;transition:background .3s,color .3s}
+.tab.on{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cell{display:flex;flex-direction:column;width:100%}
+.cell .im{position:relative;display:block;border-radius:10px;overflow:hidden;background:var(--ink);aspect-ratio:3/4}
+.cell.h{grid-column:span 2}.cell.h .im{aspect-ratio:auto;flex:1;min-height:0}
+@media(max-width:900px){.cell.h .im{aspect-ratio:16/9;flex:none}}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.cell:hover img{transform:scale(1.04)}
+.cell .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0 4px;border-bottom:1.5px solid var(--ink);color:var(--ink);font-weight:800;font-size:13px;transition:color .3s}
+.cell:hover .bar{color:var(--red)}
+.cell .bar i{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center}
+.cell .bar svg{width:12px;height:12px}
+</style>
+<section class="wrap" id="acervo">
+  <div class="sec rv"><h2>Trabalhos</h2><p>Vídeos editados por mim e fotografia autoral.</p></div>
+  <div class="tabs" id="tabs"><button class="tab on" data-t="v">Vídeos</button><button class="tab" data-t="p">Fotos</button></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<style>
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);padding-top:clamp(22px,3vw,36px)}
+.about .big{grid-column:1/9;font-size:clamp(1.5rem,3.2vw,2.7rem);font-weight:700;letter-spacing:-.04em;line-height:1.08}
+.about .big span{color:var(--grey)}
+.about .side{grid-column:9/13;display:grid;gap:10px;align-content:start}
+.stat{border-top:2px solid var(--ink);padding-top:8px}
+.stat b{display:block;font-size:clamp(4rem,8vw,7rem);font-weight:800;letter-spacing:-.07em;line-height:.85}
+.stat small{font-size:13px;font-weight:700}
+.tools{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;border-top:2px solid var(--ink);padding-top:14px}
+.tools h3{grid-column:1/4;font-size:14px;font-weight:800}
+.tools ul{grid-column:4/13;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tools li{padding:9px 14px;border-radius:22px;background:#F7F7F4;border:1.5px solid var(--ink);font-weight:700;font-size:14px}
+.tools li.ai{background:var(--ink);color:var(--paper)}
+.tools p{grid-column:4/13;font-size:14px;font-weight:600;color:#555}
+@media(max-width:800px){.about .big,.about .side,.tools h3,.tools ul,.tools p{grid-column:1/-1}}
+</style>
+<section class="wrap" id="sobre">
+  <div class="sec rv"><h2>Sobre</h2><p>Ideia, câmera e edição no mesmo fluxo.</p></div>
+  <div class="about">
+    <p class="big rv">Sou o Alexander, estrategista de conteúdo e audiovisual há 6 anos, com atuação em edição, filmmaking, fotografia, roteiro, social media e marketing. <span>Trabalho com marcas e pessoas que querem ser lembradas, cuidando da ideia, da câmera e da edição no mesmo fluxo, pra nada se perder no meio do caminho. Meu forte é pegar material bruto e transformar em vídeo com ritmo, narrativa e acabamento profissional, pensado pra segurar a atenção do primeiro ao último segundo.</span></p>
+    <div class="side">
+      <div class="stat rv"><b data-count="6">06</b><small>anos de estrada</small></div>
+      <div class="stat rv" style="--d:.08s"><b style="font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.04em;line-height:1">Agência, marca pessoal e cliente direto</b><small>Evolveo, Frame Studio e a marca pessoal do Dr. Ítalo Marsili</small></div>
+    </div>
+    <div class="tools rv"><h3>Ferramentas</h3>
+      <ul><li>Premiere Pro</li><li>After Effects</li><li>DaVinci Resolve</li><li>Photoshop</li><li>CapCut</li></ul>
+      <h3>IA generativa</h3>
+      <ul><li class="ai">Midjourney</li><li class="ai">Runway ML</li><li class="ai">HeyGen</li><li class="ai">Magnific</li><li class="ai">Higgsfield</li><li class="ai">Flow</li><li class="ai">Kling AI</li><li class="ai">Claude</li></ul>
+      <p>Usados pra acelerar conceito, imagem, vídeo e roteiro sem perder direção criativa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASES ===== -->
+<style>
+.cases{list-style:none}
+.case{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.6fr) 56px;gap:18px;align-items:center;padding:18px 0;border-bottom:1.5px solid var(--ink);transition:background .35s,padding .35s var(--ease)}
+.case:hover{background:var(--yel);padding-left:14px;padding-right:14px}
+.case .n{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:800;letter-spacing:-.05em}
+.case b{font-size:clamp(1.3rem,2.4vw,2rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.case .tg{font-size:13px;font-weight:700;color:#666}
+.case p{font-size:15px;font-weight:600;line-height:1.4}
+.case .ar{--s:34px}
+@media(max-width:800px){.case{grid-template-columns:56px minmax(0,1fr) 34px;row-gap:6px}.case .tg,.case p{grid-column:2/3}.case .ar{grid-row:1;grid-column:3}}
+</style>
+<section class="wrap" id="cases">
+  <div class="sec rv"><h2>Cases</h2><p>Projetos em que participei de ponta a ponta ou como parte do time.</p></div>
+  <ul class="cases" id="caseList"></ul>
+</section>
+
+<!-- ===== RECRUTADORES ===== -->
+<style>
+.rec{margin-top:clamp(54px,8vw,110px);padding:clamp(28px,4vw,56px) 0}
+.rec .in2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);align-items:end}
+.rec h2{grid-column:1/8;font-size:clamp(2.6rem,7vw,6.4rem);font-weight:800;letter-spacing:-.065em;line-height:.86}
+.rec ul{grid-column:8/13;list-style:none;font-weight:700;font-size:16px;line-height:1.35}
+.rec li{padding:12px 0;border-top:1.5px solid var(--ink)}
+.rec li:last-child{border-bottom:1.5px solid var(--ink)}
+.rec .cta{grid-column:1/-1;justify-content:flex-start;margin-top:6px}
+@media(max-width:800px){.rec h2,.rec ul{grid-column:1/-1}}
+</style>
+<section class="rec bk-yel full" id="recrutadores">
+  <div class="wrap in2">
+    <h2 class="rv">Para recrutadores.</h2>
+    <ul class="rv" style="--d:.08s"><li>Disponibilidade imediata.</li><li>Base em Maringá, trabalho remoto pra todo o Brasil e presencial em Maringá, Londrina e São Paulo.</li><li>Experiência com agência, marca pessoal e cliente direto, incluindo Evolveo, Frame Studio e a marca pessoal do Dr. Ítalo Marsili.</li></ul>
+    <div class="cta rv"><a class="btn js-cv" href="/curriculo.pdf" download>Baixar currículo<i><svg class="ar"><use href="#arr"/></svg></i></a><a class="btn ln" href="https://linkedin.com/in/alexandergois" target="_blank" rel="noopener">LinkedIn<i><svg class="ar"><use href="#arr"/></svg></i></a></div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<style>
+.ct{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);padding-top:20px}
+.links{grid-column:1/7;list-style:none}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1.5px solid var(--ink);font-weight:800;font-size:clamp(1.1rem,2vw,1.6rem);letter-spacing:-.03em}
+.links a small{font-size:12px;font-weight:700;color:var(--grey);letter-spacing:0;display:block}
+.links a .ar{--s:28px}
+.links a:hover{color:var(--red)}
+.fm{grid-column:7/13;background:var(--ink);color:var(--paper);border-radius:12px;padding:clamp(18px,2.4vw,28px)}
+.fm h3{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:16px}
+.fm label{display:block;font-size:12px;font-weight:700;color:var(--grey);margin-top:10px}
+.fm input,.fm select,.fm textarea{display:block;width:100%;margin-top:5px;background:transparent;border:0;border-bottom:1.5px solid #555;color:var(--paper);font:inherit;font-size:16px;font-weight:600;padding:10px 0;border-radius:0}
+.fm select option{color:#000}
+.fm textarea{min-height:80px;resize:vertical}
+.fm input:focus,.fm select:focus,.fm textarea:focus{outline:0;border-color:var(--yel)}
+.fm .btn{margin-top:18px;background:var(--red);color:#fff}
+@media(max-width:800px){.links,.fm{grid-column:1/-1}}
+.foot{position:relative;margin-top:clamp(50px,7vw,90px);border-top:2px solid var(--ink)}
+.foot .chh{border:0}
+.foot .giant{margin:6px 0 -0.08em -0.04em;line-height:.74}
+</style>
+<section class="wrap" id="contato">
+  <div class="sec rv"><h2>Contato</h2><p>Me chama no WhatsApp que eu monto a proposta pro seu caso.</p></div>
+  <div class="ct">
+    <ul class="links rv">
+      <li><a href="https://wa.me/5544988163822" target="_blank" rel="noopener"><span><small>WhatsApp</small>(44) 98816-3822</span><svg class="ar"><use href="#arr"/></svg></a></li>
+      <li><a href="mailto:goisalex12@gmail.com"><span><small>E-mail</small>goisalex12@gmail.com</span><svg class="ar"><use href="#arr"/></svg></a></li>
+      <li><a href="https://linkedin.com/in/alexandergois" target="_blank" rel="noopener"><span><small>LinkedIn</small>linkedin.com/in/alexandergois</span><svg class="ar"><use href="#arr"/></svg></a></li>
+    </ul>
+    <div class="fm rv" style="--d:.08s">
+      <h3>Me conta do projeto.</h3>
+      <label>Seu nome<input id="nome" type="text" autocomplete="name" placeholder="Como te chamo?"></label>
+      <label>Tipo de projeto<select id="tipo"><option>Edição de vídeo e reels</option><option>Filmmaking e captação</option><option>Fotografia</option><option>Roteiro</option><option>Estratégia de conteúdo e redes sociais</option><option>Gestão de conteúdo e tráfego</option><option>IA generativa</option><option>Vaga ou recrutamento</option><option>Outro</option></select></label>
+      <label>Mensagem<textarea id="msg" placeholder="Me conta os detalhes..."></textarea></label>
+      <button class="btn" id="sendBtn" type="button">Enviar no WhatsApp<i><svg class="ar"><use href="#arr"/></svg></i></button>
+    </div>
+  </div>
+  <footer class="foot">
+    <div class="chh"><span>© 2026 Alexander Gois</span><span>Orçamento sob consulta, conforme escopo e volume</span><a href="#topo">Topo ↑</a></div>
+    <div class="giant" aria-hidden="true"><span class="mk"><span>Alexander</span></span></div>
+  </footer>
+</section>
+
+<!-- ===== PLAYER ===== -->
+<style>
+.player{position:fixed;inset:0;z-index:80;background:rgba(237,237,234,.98);display:none;align-items:center;justify-content:center;padding:70px 14px}
+.player.on{display:flex}
+.player .x{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;z-index:2}
+.player .x svg{width:18px;height:18px}
+.pf{position:relative;background:#000;border-radius:12px;overflow:hidden}
+.pf.vert{height:min(78vh,calc((100vw - 28px)*16/9));aspect-ratio:9/16}
+.pf.horz{width:min(100%,1100px,calc(78vh*16/9));aspect-ratio:16/9}
+.pf.img{background:none;display:flex}
+.pf.img img{max-height:82vh;max-width:min(92vw,1000px);border-radius:12px}
+.yt-wrap,#ytmount,.pf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-err{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;color:#fff;background:#111}
+.yt-err.on{display:flex}.yt-err a{background:var(--paper);color:var(--ink);font-weight:800;padding:10px 16px;border-radius:20px}
+.fp-msg{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.yto{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:14px;font-weight:800;padding:10px 18px;border-radius:24px;border:2px solid var(--ink);white-space:nowrap}
+</style>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Visualizar trabalho">
+  <button class="x" id="pClose" aria-label="Fechar"><svg><use href="#x"/></svg></button>
+  <div class="pf" id="pf"></div>
+  <a class="yto" id="pYt" href="#" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+</div>
+
+<script>
+const VIDEOS=[
+  {yt:"JQ7WehYO0Fc",o:"v",p:"/assets/port/video-01.jpg"},
+  {yt:"dKgx5EDJFdg",o:"v",p:"/assets/port/video-02.jpg"},
+  {yt:"5vcPcrAJHp8",o:"h",p:"/assets/port/video-03.jpg"},
+  {yt:"4nkLBZaGrgE",o:"v",p:"/assets/port/video-04.jpg"},
+  {yt:"8Os0AMbUdSI",o:"v",p:"/assets/port/video-05.jpg"},
+  {yt:"tEkyBuqFoQU",o:"h",p:"/assets/port/video-06.jpg"},
+  {yt:"WNhDcZY2TB8",o:"v",p:"/assets/port/video-07.jpg"},
+  {yt:"hGBeeawwfbQ",o:"v",p:"/assets/port/video-08.jpg"},
+  {yt:"0NpsAgHk14U",o:"h",p:"/assets/port/video-09.jpg"},
+
+  {yt:"oj2k7Oht4ew",o:"v",clean:1,p:"/assets/port/video-10.jpg"},];
+
+/* Fotos por categoria (imagens reais embutidas). Uma foto por categoria.
+   Pra trocar/adicionar, substitua o data URI ou coloque um array com mais fotos. */
+const PHOTO_CATS={
+  "Beleza Negra":["/assets/port/foto-beleza-negra.jpg"],
+  "Retratos":["/assets/port/foto-retratos.jpg"],
+  "Moda":["/assets/port/foto-moda.jpg"],
+  "Influenciador":["/assets/port/foto-influenciador.jpg"],
+  "Esporte":["/assets/port/foto-esporte.jpg"],
+  "Eventos":["/assets/port/foto-eventos.jpg"],
+  "Produto":["/assets/port/foto-produto.jpg"],
+  "Alimentos":["/assets/port/foto-alimentos.jpg"],
+};
+
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,'0');
+const WA='https://wa.me/5544988163822';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.documentElement.classList.add('js');
+const CATS=Object.keys(PHOTO_CATS);
+const vv=VIDEOS.map((v,i)=>({...v,i})).filter(v=>v.o==='v'),hh=VIDEOS.map((v,i)=>({...v,i})).filter(v=>v.o==='h');
+
+/* capa */
+{const hv=vv.find(v=>!v.clean)||vv[0];$('#hv1').src=hv.p;$('#hv1b').dataset.v=hv.i;}$('#hp1').src=PHOTO_CATS[CATS[0]][0];$('#hp1c').textContent='Foto · '+CATS[0];
+
+/* frentes: cada uma é um capítulo de cor */
+const th=(kind,src,attr,lb,clean)=>`<button class="th ${kind}" ${attr} aria-label="${kind==='p'?'Ver foto':'Assistir vídeo'}"><img alt="" loading="lazy" decoding="async" src="${src}">${kind!=='p'&&!clean?'<span class="pl"><svg><use href="#play"/></svg></span>':''}${lb?`<span class="lb">${lb}</span>`:''}</button>`;
+const CH=[
+ {id:'f1',cls:'bk-blue',t:'Edição<br>e Motion',n:'01',tx:'Pego o material bruto e entrego vídeo com ritmo, narrativa e acabamento profissional, pensado pra segurar a atenção do primeiro ao último segundo.',
+  it:[['Edição de vídeo e reels','motion, color e sound design'],['Roteiro','vídeo curto e direct response'],['IA generativa','conceito, imagem e vídeo']],
+  strip:vv.slice(0,5).map(v=>th('v',v.p,`data-v="${v.i}"`,'',v.clean))},
+ {id:'f2',cls:'bk-ink',t:'Filmmaking<br>e Foto',n:'02',tx:'Câmera na mão pra marcas, eventos e marca pessoal. Fotografia com cor e enquadramento pensados desde a captação.',
+  it:[['Filmmaking e captação','marcas, eventos, marca pessoal'],['Fotografia','retrato, moda, produto, eventos'],['Edição de fotos','cor e enquadramento']],
+  strip:[...hh.map(v=>th('h',v.p,`data-v="${v.i}"`,'',v.clean)),...CATS.slice(0,5).map((c,k)=>th('p',PHOTO_CATS[c][0],`data-p="${k}"`,c))]},
+ {id:'f3',cls:'bk-red',t:'Social<br>Media',n:'03',tx:'Estratégia de conteúdo e planejamento editorial pra marcas e pessoas que querem ser lembradas, com conteúdo feito pra cada rede.',
+  it:[['Estratégia de conteúdo','posicionamento e linha editorial'],['Planejamento editorial','calendário e pautas'],['Gestão de redes sociais','do roteiro à publicação']],
+  strip:vv.slice(5).map(v=>th('v',v.p,`data-v="${v.i}"`,'',v.clean))},
+ {id:'f4',cls:'bk-yel',t:'Gestão',n:'04',tx:'Experiência coordenando marketing e conteúdo, com cliente direto, agência e marca pessoal, olhando pra performance além da estética.',
+  it:[['Coordenação de marketing','Revista Mega Mix'],['Gestão de conteúdo','agência, marca pessoal e cliente direto'],['Tráfego pago','criativos com foco em conversão']],strip:[]},
+];
+$('#chapters').innerHTML=CH.map(c=>`<section class="band ${c.cls} full" id="${c.id}"><div class="wrap in2">
+  <h2 class="rv"><span class="mk"><span>${c.t}</span></span></h2>
+  <div class="no rv" style="--d:.1s"><span>//${c.n}</span><span class="num">${c.n}</span></div>
+  <p class="tx rv">${c.tx}</p>
+  <ul class="it rv" style="--d:.08s">${c.it.map(x=>`<li>${x[0]}<span>${x[1]}</span></li>`).join('')}</ul>
+  ${c.strip.length?`<div class="strip rv">${c.strip.join('')}</div>`:''}
+</div></section>`).join('');
+
+/* acervo */
+function fill(t){const g=$('#grid');
+  g.innerHTML=t==='v'?VIDEOS.map((v,i)=>`<button class="cell ${v.o==='h'?'h':''} rv" style="--d:${(i%4)*.05}s" data-v="${i}" aria-label="Assistir vídeo ${i+1}"><span class="im"><img alt="" loading="lazy" decoding="async" src="${v.p}"></span><span class="bar">Vídeo ${pad(i+1)}<i><svg><use href="#play"/></svg></i></span></button>`).join('')
+   :CATS.map((c,i)=>`<button class="cell rv" style="--d:${(i%4)*.05}s" data-p="${i}" aria-label="Ver foto ${c}"><span class="im"><img alt="" loading="lazy" decoding="async" src="${PHOTO_CATS[c][0]}"></span><span class="bar">${c}<i><svg><use href="#arr"/></svg></i></span></button>`).join('');
+  $$('#grid .rv').forEach(e=>io.observe(e));}
+$$('#tabs .tab').forEach(b=>b.onclick=()=>{$$('#tabs .tab').forEach(x=>x.classList.toggle('on',x===b));fill(b.dataset.t);});
+
+/* cases */
+const CASES=[
+  {name:"Dr. Ítalo Marsili",tags:"Estratégia · Filmmaking · Edição",desc:"Parte do time que levou a marca pessoal do Dr. Ítalo pro audiovisual, do roteiro à edição."},
+  {name:"IronBarg Maringá",tags:"Filmmaking · Social · Roteiro",desc:"Vídeos de treino pro YouTube e redes sociais, da captação e do roteiro até a edição final."},
+  {name:"Frame Studio",tags:"Fashion · Direção · Color",desc:"Direção criativa de campanhas de moda e lifestyle, com color e olhar autoral."},
+  {name:"Revista Mega Mix",tags:"Editorial · Social · Performance",desc:"Gestão de conteúdo e mídias digitais da revista, de olho no desempenho editorial."},
+  {name:"Pitaya",tags:"Criativos · Tráfego · Performance",desc:"Marca pioneira em lingerie por assinatura. Edição dos criativos de tráfego pago e redes sociais, com foco em conversão."},
+];
+$('#caseList').innerHTML=CASES.map((c,i)=>`<li class="case rv" style="--d:${i*.04}s"><span class="n">//${pad(i+1)}</span><b>${c.name}</b><span class="tg">${c.tags}</span><p>${c.desc}</p><svg class="ar"><use href="#arr"/></svg></li>`).join('');
+
+/* revelar ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(countUp);}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.giant .mk,.foot .giant .mk').forEach(e=>io.observe(e));
+fill('v');
+function countUp(el){if(reduce||el.__c)return;el.__c=1;const to=+el.dataset.count,t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=pad(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+
+/* o nome gigante desliza de leve com a rolagem */
+const gi=$('.hero .giant');let tk=false;
+if(!reduce)addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=Math.min(scrollY,900);gi.style.transform=`translateX(${-y*.12}px)`;});},{passive:true});
+
+/* currículo: sem PDF no site, vira pedido pelo WhatsApp */
+fetch('/curriculo.pdf',{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;}).catch(()=>{$$('.js-cv').forEach(a=>{a.removeAttribute('download');a.href=WA+'?text='+encodeURIComponent('Oi, Alexander! Vi seu portfólio e queria receber seu currículo.');a.target='_blank';a.rel='noopener';a.firstChild.textContent='Pedir currículo';});});
+
+/* abrir vídeo ou foto */
+const player=$('#player'),pf=$('#pf');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v],[data-p]');if(!b)return;
+  if(b.dataset.v!=null)openPlayer(VIDEOS[+b.dataset.v]);else openPhoto(PHOTO_CATS[CATS[+b.dataset.p]][0]);});
+function openPhoto(src){pf.className='pf img';pf.innerHTML='<img alt="" src="'+src+'">';$('#pYt').style.display='none';player.classList.add('on');document.body.classList.add('locked');}
+let ytPlayer=null,ytApiReady=false,ytQueue=null,ytWatch=null,ytReady=false;
+(function(){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);})();
+window.onYouTubeIframeAPIReady=function(){ytApiReady=true;if(ytQueue){const q=ytQueue;ytQueue=null;q();}};
+function openPlayer(v){
+  pf.className='pf '+(v.o==='h'?'horz':'vert');player.classList.add('on');document.body.classList.add('locked');$('#pYt').style.display='';
+  $('#pYt').href=v.yt?'https://www.youtube.com/watch?v='+v.yt:'#';
+  if(!v.yt){pf.innerHTML='<div class="fp-msg">Este vídeo chega em breve.</div>';return;}
+  /* sem camadas por cima do vídeo: no celular o play só vale se o toque for direto no player do YouTube */
+  pf.innerHTML='<div class="yt-wrap"><div id="ytmount"></div><div class="yt-err" id="ytErr"></div></div>';
+  const boot=()=>buildYT(v.yt);if(ytApiReady)boot();else ytQueue=boot;
+  ytReady=false;clearTimeout(ytWatch);
+  ytWatch=setTimeout(()=>{if(!player.classList.contains('on')||ytReady)return;nativeEmbed(v);},4000);
+}
+function nativeEmbed(v){
+  if(ytPlayer&&ytPlayer.destroy){try{ytPlayer.destroy();}catch(_){}}ytPlayer=null;ytQueue=null;
+  pf.innerHTML='<iframe src="https://www.youtube.com/embed/'+v.yt+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+}
+function buildYT(id){
+  ytPlayer=new YT.Player('ytmount',{videoId:id,width:'100%',height:'100%',
+    playerVars:{autoplay:1,controls:1,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,fs:1},
+    events:{onReady:e=>{ytReady=true;try{e.target.playVideo();}catch(_){}},
+      onError:()=>{ytReady=true;const er=document.getElementById('ytErr');if(er){er.innerHTML='Não consegui carregar este vídeo aqui.<a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Assistir no YouTube</a>';er.classList.add('on');}}}});
+}
+function closePlayer(){clearTimeout(ytWatch);if(ytPlayer&&ytPlayer.destroy){try{ytPlayer.destroy();}catch(_){}}ytPlayer=null;pf.innerHTML='';player.classList.remove('on');document.body.classList.remove('locked');}
+$('#pClose').onclick=closePlayer;
+player.addEventListener('click',e=>{if(e.target===player)closePlayer();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&player.classList.contains('on'))closePlayer();});
+
+/* formulário */
+$('#sendBtn').addEventListener('click',()=>{const n=$('#nome').value.trim(),t=$('#tipo').value,m=$('#msg').value.trim();
+  window.open(WA+'?text='+encodeURIComponent(`Oi, Alexander! Aqui é ${n||'(nome)'}. Quero falar sobre: ${t}. ${m}`),'_blank');});
+}
+</script>
+</body>
+</html>

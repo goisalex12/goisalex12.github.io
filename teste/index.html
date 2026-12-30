@@ -65,11 +65,11 @@ a:hover .ar,button:hover .ar{transform:translate(4px,-4px)}
   <div class="brand rv"><b>Alexander Gois</b><b>Editor · Social Media</b>
     <div class="discs"><svg class="disc"><use href="#disc"/></svg><svg class="disc rev"><use href="#disc2"/></svg></div></div>
   <div class="meta rv" style="--d:.08s">
-    <p><b>Disponível agora</b>Remoto pra todo o Brasil. Presencial em Maringá, Londrina e São Paulo.</p>
+    <p><b>Disponível agora</b>Em todo o Brasil, presencial ou remoto.</p>
     <nav aria-label="Seções"><a href="#frentes">O que eu faço</a><a href="#acervo">Trabalhos</a><a href="#cases">Cases</a><a href="#contato">Contato</a></nav>
-    <p class="m3">6 anos transformando material bruto em vídeo, foto e conteúdo que segura a atenção.</p>
+    <p class="m3">7 anos transformando material bruto em vídeo, foto e conteúdo que segura a atenção.</p>
   </div>
-  <a class="tr rv" style="--d:.14s" href="#contato" aria-label="Ir para contato"><svg class="ar"><use href="#arr"/></svg><span class="num">06</span></a>
+  <a class="tr rv" style="--d:.14s" href="#contato" aria-label="Ir para contato"><svg class="ar"><use href="#arr"/></svg><span class="num">07</span></a>
 </header>
 
 <!-- ===== CAPA ===== -->
@@ -83,7 +83,7 @@ a:hover .ar,button:hover .ar{transform:translate(4px,-4px)}
 .tile .row{display:flex;align-items:center;gap:8px}
 .tile .num{--s:clamp(34px,3.6vw,46px);background:var(--paper);color:var(--ink)}
 .tile.ph{padding:0}.tile.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tile.ph .cap{position:relative;margin-top:auto;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.55));display:flex;justify-content:space-between;align-items:end;gap:8px}
+.tile.ph .cap{position:relative;margin-top:auto;padding:12px;display:flex;justify-content:space-between;align-items:end;gap:8px}
 .tile .pl{width:38px;height:38px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center}.tile .pl svg{width:14px;height:14px;margin-left:2px}
 .t-red{background:var(--red)}.t-blue{background:var(--blue);color:var(--ink)}.t-yel{background:var(--yel);color:var(--ink)}.t-pap{background:#F7F7F4;color:var(--ink);border:1.5px solid var(--ink)}
 .t-blue .num,.t-yel .num,.t-pap .num{background:var(--ink);color:var(--paper)}
@@ -92,6 +92,8 @@ a:hover .ar,button:hover .ar{transform:translate(4px,-4px)}
 .list{list-style:none;font-size:13px;font-weight:700;margin-top:10px}
 .list li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid rgba(0,0,0,.22)}
 .t-red .list li{border-color:rgba(255,255,255,.35)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lead{margin-top:clamp(10px,2vw,24px)}
 .giant{position:relative;z-index:1;font-weight:800;letter-spacing:-.075em;line-height:.78;font-size:clamp(5.4rem,27vw,30rem);white-space:nowrap;margin:clamp(10px,1.6vw,22px) 0 0 -0.04em;pointer-events:none}
 .giant .mk>span{padding-bottom:.06em}
 .lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:end;padding:clamp(22px,3vw,40px) 0 10px}
@@ -110,16 +112,16 @@ a:hover .ar,button:hover .ar{transform:translate(4px,-4px)}
   <div class="board" id="board">
     <a class="tile t-blue c4 rv" href="#f1"><span class="row"><span class="num">01</span><small>Edição<br>e motion</small></span>
       <div><h3>Edição</h3><ul class="list"><li>Reels<span>↗</span></li><li>Motion<span>↗</span></li><li>Color<span>↗</span></li></ul></div></a>
-    <button class="tile ph c4 rv" style="--d:.06s" id="hv1b" aria-label="Assistir vídeo"><img id="hv1" alt=""><span class="cap"><small>Assistir</small><span class="pl"><svg><use href="#play"/></svg></span></span></button>
+    <button class="tile ph c4 rv" style="--d:.06s" id="hv1b" aria-label="Assistir vídeo"><img id="hv1" alt=""><span class="cap"><span></span><span class="pl"><svg><use href="#play"/></svg></span></span></button>
     <a class="tile t-red c4 rv" style="--d:.12s" href="#f3"><span class="row"><span class="num">03</span><small>Estratégia<br>e redes</small></span>
       <div><h3>Social Media</h3></div></a>
     <a class="tile t-pap c5 rv" style="--d:.18s" href="#f2"><span class="row"><span class="num">02</span><small>Câmera<br>e foto</small></span><h3>Filmmaking</h3></a>
     <a class="tile t-yel c3 rv" style="--d:.24s" href="#f4"><span class="row"><span class="num">04</span></span><h3>Gestão</h3></a>
-    <button class="tile ph c4 rv" style="--d:.3s" data-p="0" aria-label="Ver foto"><img id="hp1" alt=""><span class="cap"><small id="hp1c">Foto</small><span class="pl"><svg><use href="#arr"/></svg></span></span></button>
+    <button class="tile ph c4 rv" style="--d:.3s" data-p="0" aria-label="Ver foto"><img id="hp1" alt=""><span class="cap"><span></span><span class="pl"><svg><use href="#arr"/></svg></span></span></button>
   </div>
-  <h1 class="giant" aria-label="Alexander Gois"><span class="mk"><span>Gois</span></span></h1>
+  <h1 class="vh">Alexander Gois</h1>
   <div class="lead">
-    <p class="rv">Estrategista de Conteúdo e Audiovisual há 6 anos. <span>Transformo material bruto em vídeo, foto e conteúdo que segura a atenção e gera resultado, do roteiro à entrega final.</span></p>
+    <p class="rv">Estrategista de Conteúdo e Audiovisual há 7 anos. <span>Transformo material bruto em vídeo, foto e conteúdo que segura a atenção e gera resultado, do roteiro à entrega final.</span></p>
     <div class="cta rv" style="--d:.1s">
       <a class="btn" href="#acervo">Ver trabalhos<i><svg class="ar"><use href="#arr"/></svg></i></a>
       <a class="btn red" href="https://wa.me/5544988163822?text=Oi%2C%20Alexander!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">WhatsApp<i><svg class="ar"><use href="#arr"/></svg></i></a>
@@ -284,9 +286,9 @@ a:hover .ar,button:hover .ar{transform:translate(4px,-4px)}
 <section class="wrap" id="sobre">
   <div class="sec rv"><h2>Sobre</h2><p>Ideia, câmera e edição no mesmo fluxo.</p></div>
   <div class="about">
-    <p class="big rv">Sou o Alexander, estrategista de conteúdo e audiovisual há 6 anos, com atuação em edição, filmmaking, fotografia, roteiro, social media e marketing. <span>Trabalho com marcas e pessoas que querem ser lembradas, cuidando da ideia, da câmera e da edição no mesmo fluxo, pra nada se perder no meio do caminho. Meu forte é pegar material bruto e transformar em vídeo com ritmo, narrativa e acabamento profissional, pensado pra segurar a atenção do primeiro ao último segundo.</span></p>
+    <p class="big rv">Sou o Alexander, estrategista de conteúdo e audiovisual há 7 anos, com atuação em edição, filmmaking, fotografia, roteiro, social media e marketing. <span>Trabalho com marcas e pessoas que querem ser lembradas, cuidando da ideia, da câmera e da edição no mesmo fluxo, pra nada se perder no meio do caminho. Meu forte é pegar material bruto e transformar em vídeo com ritmo, narrativa e acabamento profissional, pensado pra segurar a atenção do primeiro ao último segundo.</span></p>
     <div class="side">
-      <div class="stat rv"><b data-count="6">06</b><small>anos de estrada</small></div>
+      <div class="stat rv"><b data-count="7">07</b><small>anos de profissão</small></div>
       <div class="stat rv" style="--d:.08s"><b style="font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.04em;line-height:1">Agência, marca pessoal e cliente direto</b><small>Evolveo, Frame Studio e a marca pessoal do Dr. Ítalo Marsili</small></div>
     </div>
     <div class="tools rv"><h3>Ferramentas</h3>
@@ -329,7 +331,7 @@ a:hover .ar,button:hover .ar{transform:translate(4px,-4px)}
 <section class="rec bk-yel full" id="recrutadores">
   <div class="wrap in2">
     <h2 class="rv">Para recrutadores.</h2>
-    <ul class="rv" style="--d:.08s"><li>Disponibilidade imediata.</li><li>Base em Maringá, trabalho remoto pra todo o Brasil e presencial em Maringá, Londrina e São Paulo.</li><li>Experiência com agência, marca pessoal e cliente direto, incluindo Evolveo, Frame Studio e a marca pessoal do Dr. Ítalo Marsili.</li></ul>
+    <ul class="rv" style="--d:.08s"><li>Disponibilidade imediata.</li><li>Disponível em todo o Brasil, presencial ou remoto.</li><li>Experiência com agência, marca pessoal e cliente direto, incluindo Evolveo, Frame Studio e a marca pessoal do Dr. Ítalo Marsili.</li></ul>
     <div class="cta rv"><a class="btn js-cv" href="/curriculo.pdf" download>Baixar currículo<i><svg class="ar"><use href="#arr"/></svg></i></a><a class="btn ln" href="https://linkedin.com/in/alexandergois" target="_blank" rel="noopener">LinkedIn<i><svg class="ar"><use href="#arr"/></svg></i></a></div>
   </div>
 </section>
@@ -353,7 +355,8 @@ a:hover .ar,button:hover .ar{transform:translate(4px,-4px)}
 @media(max-width:800px){.links,.fm{grid-column:1/-1}}
 .foot{position:relative;margin-top:clamp(50px,7vw,90px);border-top:2px solid var(--ink)}
 .foot .chh{border:0}
-.foot .giant{margin:6px 0 -0.08em -0.04em;line-height:.74}
+.foot .giant{margin:6px 0 0;line-height:.78;font-size:20vw;white-space:nowrap;letter-spacing:-.065em}
+.foot .giant .mk>span{display:inline-block;padding-bottom:.04em}
 </style>
 <section class="wrap" id="contato">
   <div class="sec rv"><h2>Contato</h2><p>Me chama no WhatsApp que eu monto a proposta pro seu caso.</p></div>
@@ -372,7 +375,7 @@ a:hover .ar,button:hover .ar{transform:translate(4px,-4px)}
     </div>
   </div>
   <footer class="foot">
-    <div class="chh"><span>© 2026 Alexander Gois</span><span>Orçamento sob consulta, conforme escopo e volume</span><a href="#topo">Topo ↑</a></div>
+    <div class="chh"><span>© 2027 Alexander Gois</span><span>Orçamento sob consulta, conforme escopo e volume</span><a href="#topo">Topo ↑</a></div>
     <div class="giant" aria-hidden="true"><span class="mk"><span>Alexander</span></span></div>
   </footer>
 </section>
@@ -437,7 +440,7 @@ const CATS=Object.keys(PHOTO_CATS);
 const vv=VIDEOS.map((v,i)=>({...v,i})).filter(v=>v.o==='v'),hh=VIDEOS.map((v,i)=>({...v,i})).filter(v=>v.o==='h');
 
 /* capa */
-{const hv=vv.find(v=>!v.clean&&!['hGBeeawwfbQ','oj2k7Oht4ew'].includes(v.yt))||vv[0];$('#hv1').src=hv.p;$('#hv1b').dataset.v=hv.i;}$('#hp1').src=PHOTO_CATS[CATS[0]][0];$('#hp1c').textContent='Foto · '+CATS[0];
+{const hv=vv.find(v=>!v.clean&&!['hGBeeawwfbQ','oj2k7Oht4ew'].includes(v.yt))||vv[0];$('#hv1').src=hv.p;$('#hv1b').dataset.v=hv.i;}$('#hp1').src=PHOTO_CATS[CATS[0]][0];
 
 /* frentes: cada uma é um capítulo de cor */
 const th=(kind,src,attr,lb,clean)=>`<button class="th ${kind}" ${attr} aria-label="${kind==='p'?'Ver foto':'Assistir vídeo'}"><img alt="" loading="lazy" decoding="async" src="${src}">${kind!=='p'&&!clean?'<span class="pl"><svg><use href="#play"/></svg></span>':''}${lb?`<span class="lb">${lb}</span>`:''}</button>`;
@@ -525,10 +528,8 @@ $$('.rv,.giant .mk,.foot .giant .mk').forEach(e=>io.observe(e));
 function countUp(el){if(reduce||el.__c)return;el.__c=1;const to=+el.dataset.count,t0=performance.now();
   const f=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=pad(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
 
-/* o nome gigante desliza de leve com a rolagem */
-const gi=$('.hero .giant');let tk=false;
-if(!reduce)addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=Math.min(scrollY,900);gi.style.transform=`translateX(${-y*.12}px)`;});},{passive:true});
-
+/* o nome do rodapé ocupa a largura toda, sem cortar */
+{const g=$('.foot .giant'),sp=g.querySelector('.mk>span');const fit=()=>{g.style.fontSize='100px';const w=sp.getBoundingClientRect().width;g.style.fontSize=(100*g.clientWidth/w*0.995)+'px';};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);}
 /* currículo: sem PDF no site, vira pedido pelo WhatsApp */
 fetch('/curriculo.pdf',{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;}).catch(()=>{$$('.js-cv').forEach(a=>{a.removeAttribute('download');a.href=WA+'?text='+encodeURIComponent('Oi, Alexander! Vi seu portfólio e queria receber seu currículo.');a.target='_blank';a.rel='noopener';a.firstChild.textContent='Pedir currículo';});});
 
